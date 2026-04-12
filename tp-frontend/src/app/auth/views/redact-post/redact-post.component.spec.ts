@@ -8,8 +8,8 @@ describe('RedactPostComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ RedactPostComponent ]
-    })
+    imports: [RedactPostComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(RedactPostComponent);

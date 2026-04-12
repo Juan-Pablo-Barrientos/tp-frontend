@@ -1,15 +1,18 @@
 import { Component, Injectable, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { faHouse, faPencil } from '@fortawesome/free-solid-svg-icons';
 import { AuthService } from 'src/app/auth/service/auth.service';
 import { Poll } from 'src/app/models/poll';
 import { DataService } from '../../services/data.service';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { NgStyle, SlicePipe, DecimalPipe } from '@angular/common';
 @Injectable({ providedIn: 'root' })
 @Component({
-  selector: 'app-sidebar',
-  templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss']
+    selector: 'app-sidebar',
+    templateUrl: './sidebar.component.html',
+    styleUrls: ['./sidebar.component.scss'],
+    imports: [RouterLink, RouterLinkActive, FaIconComponent, FormsModule, ReactiveFormsModule, NgStyle, SlicePipe, DecimalPipe]
 })
 export class SidebarComponent implements OnInit {
   mostClickedPosts : any[] = [];

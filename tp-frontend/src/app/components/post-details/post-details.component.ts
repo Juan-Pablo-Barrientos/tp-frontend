@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/auth/service/auth.service';
 import { Post } from 'src/app/models/post';
@@ -9,10 +9,13 @@ import { RequestResponse } from 'src/app/models/Responses/requestResponse';
 import { ResponseWithMessage } from 'src/app/models/Responses/responseWithMessage';
 import { faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { FormsModule } from '@angular/forms';
 @Component({
-  selector: 'app-post-details',
-  templateUrl: './post-details.component.html',
-  styleUrls: ['./post-details.component.scss']
+    selector: 'app-post-details',
+    templateUrl: './post-details.component.html',
+    styleUrls: ['./post-details.component.scss'],
+    imports: [RouterLink, FaIconComponent, FormsModule]
 })
 export class PostDetailsComponent implements OnInit {
   faTrash=faTrash

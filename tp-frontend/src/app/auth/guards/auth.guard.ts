@@ -1,33 +1,32 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, CanLoad, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { ActivatedRouteSnapshot, CanMatch, Route, Router, RouterStateSnapshot, UrlSegment, UrlTree } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { map, Observable } from 'rxjs';
-import { DataService } from 'src/app/shared/services/data.service';
 import { AuthService } from '../service/auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class AuthGuard implements CanActivate, CanLoad {
+export class AuthGuard {
 
-  User:any;
+  constructor(private authService: AuthService, private router: Router, private toastr: ToastrService) { }
 
-  constructor(private authService: AuthService, private router: Router, private dataService: DataService, private toastr: ToastrService) {}
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree {
+    return this.checkAdminAccess(true);
+  }
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-    if (this.authService.getUserRole()==='Admin') {
-      return true
-    }else {
-      this.toastr.error('No tiene permiso para acceder a esta seccion.', 'Error 🥺' ,{positionClass:'toast-bottom-right'})}
-      return this.router.parseUrl('/home');
+  canMatch(route: Route, segments: UrlSegment[]): boolean | UrlTree {
+    return this.checkAdminAccess(false);
+  }
+
+  private checkAdminAccess(showToast: boolean): boolean | UrlTree {
+    if (this.authService.getUserRole() === 'Admin') {
+      return true;
     }
 
-
-  canLoad() {
-    if (this.authService.getUserRole()==='Admin') {
-      return true
-    }else {
-      return false;
+    if (showToast) {
+      this.toastr.error('No tiene permiso para acceder a esta seccion.', 'Error 🥺', { positionClass: 'toast-bottom-right' });
     }
+
+    return this.router.parseUrl('/home');
   }
 }

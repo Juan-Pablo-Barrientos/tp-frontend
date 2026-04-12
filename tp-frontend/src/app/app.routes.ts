@@ -1,6 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { faCity } from '@fortawesome/free-solid-svg-icons';
+import { Routes } from '@angular/router';
 import { LoginComponent } from './auth/views/login/login.component';
 import { RedactPostComponent } from './auth/views/redact-post/redact-post.component';
 import { HomeComponent } from './components/home/home.component';
@@ -8,7 +6,7 @@ import { PostDetailsComponent } from './components/post-details/post-details.com
 import { RegisterComponent } from './components/register/register.component';
 import { AuthGuard } from './auth/guards/auth.guard';
 import { AuthorGuard } from './auth/guards/author.guard';
-import { UserListComponent } from './components/user-list/user-list.component'
+import { UserListComponent } from './components/user-list/user-list.component';
 import { ProvinceListComponent } from './components/province-list/province-list.component';
 import { CategoryListComponent } from './components/category-list/category-list.component';
 import { UserComponent } from './components/user/user.component';
@@ -17,7 +15,7 @@ import { EditPostComponent } from './auth/views/edit-post/edit-post.component';
 import { EditUserComponent } from './auth/views/edit-user/edit-user.component';
 import { WeatherComponent } from './components/weather/weather.component';
 
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: HomeComponent,
@@ -31,29 +29,29 @@ const routes: Routes = [
   {
     path: 'userList',
     component: UserListComponent,
-    canActivate:[AuthGuard],
-    canLoad:[AuthGuard],
+    canActivate: [AuthGuard],
+    canMatch: [AuthGuard],
     title: 'Listado de usuarios'
   },
   {
     path: 'provinceList',
     component: ProvinceListComponent,
-    canActivate:[AuthGuard],
-    canLoad:[AuthGuard],
+    canActivate: [AuthGuard],
+    canMatch: [AuthGuard],
     title: 'Listado de provincias'
   },
   {
     path: 'categoryList',
     component: CategoryListComponent,
-    canActivate:[AuthGuard],
-    canLoad:[AuthGuard],
+    canActivate: [AuthGuard],
+    canMatch: [AuthGuard],
     title: 'Listado de categorias'
   },
   {
     path: 'pollList',
     component: PollListComponent,
-    canActivate:[AuthGuard],
-    canLoad:[AuthGuard],
+    canActivate: [AuthGuard],
+    canMatch: [AuthGuard],
     title: 'Listado de encuestas'
   },
   {
@@ -64,7 +62,7 @@ const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent,
-    title: 'Iniciar sesión'
+    title: 'Iniciar sesion'
   },
   {
     path: 'PostAuthor/:id',
@@ -74,15 +72,15 @@ const routes: Routes = [
   {
     path: 'redactPost',
     component: RedactPostComponent,
-    canActivate:[AuthorGuard],
-    canLoad:[AuthorGuard],
+    canActivate: [AuthorGuard],
+    canMatch: [AuthorGuard],
     title: 'Redactar noticia'
   },
   {
     path: 'editPost/:id',
     component: EditPostComponent,
-    canActivate:[AuthorGuard],
-    canLoad:[AuthorGuard],
+    canActivate: [AuthorGuard],
+    canMatch: [AuthorGuard],
     title: 'Editar noticia'
   },
   {
@@ -91,25 +89,18 @@ const routes: Routes = [
     title: 'Fake News'
   },
   {
-  path: 'editUser/:id',
-  component: EditUserComponent,
-  title: 'Fake News'
+    path: 'editUser/:id',
+    component: EditUserComponent,
+    title: 'Fake News'
   },
   {
-  path: 'weatherForecast',
-  component: WeatherComponent,
-  title: 'El clima'
+    path: 'weatherForecast',
+    component: WeatherComponent,
+    title: 'El clima'
   },
   {
     path: '**',
     redirectTo: '',
     title: 'Fake News'
   },
-
 ];
-
-@NgModule({
-  imports: [RouterModule.forRoot(routes, {scrollPositionRestoration: 'enabled'})],
-  exports: [RouterModule],
-})
-export class AppRoutingModule { }

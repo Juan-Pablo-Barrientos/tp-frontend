@@ -3,12 +3,16 @@ import { DataService } from 'src/app/shared/services/data.service';
 import { ActivatedRoute } from '@angular/router';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
 import { Post } from 'src/app/models/post';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgbAccordionDirective, NgbAccordionItem, NgbAccordionHeader, NgbAccordionToggle, NgbAccordionButton, NgbAccordionCollapse, NgbAccordionBody } from '@ng-bootstrap/ng-bootstrap/accordion';
+import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap/collapse';
+import { CardComponent } from '../card/card.component';
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
+    selector: 'app-home',
+    templateUrl: './home.component.html',
+    styleUrls: ['./home.component.scss'],
+    imports: [NgbAccordionDirective, NgbAccordionItem, NgbAccordionHeader, NgbAccordionToggle, NgbAccordionButton, NgbCollapse, NgbAccordionCollapse, NgbAccordionBody, FormsModule, ReactiveFormsModule, CardComponent]
 })
 export class HomeComponent implements OnInit {
   posts: Post[] = new Array();

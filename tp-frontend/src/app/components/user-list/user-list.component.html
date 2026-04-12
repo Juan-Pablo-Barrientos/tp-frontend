@@ -13,43 +13,47 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let user of users">
-        <td>
-          <div class="d-flex align-items-center">
-            <div class="ms-3">
-              <p class="text-muted mb-1">{{user.name}} {{user.surname}}</p>
-              <p class="text-muted mb-1">{{user.email}}</p>
-              <div class="d-flex">
-                <div class="">
-                  <p class="fw-bold mb-1" *ngIf="user.role=='Admin'">Rol: Admin</p>
-                  <p class="fw-bold mb-1" *ngIf="user.role=='Client'">Rol: Cliente</p>
-                  <p class="fw-bold mb-1" *ngIf="user.role=='Author'">Rol: Autor</p>
+      @for (user of users; track user) {
+        <tr>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="ms-3">
+                <p class="text-muted mb-1">{{user.name}} {{user.surname}}</p>
+                <p class="text-muted mb-1">{{user.email}}</p>
+                <div class="d-flex">
+                  <div class="">
+                    @if (user.role=='Admin') {
+                      <p class="fw-bold mb-1">Rol: Admin</p>
+                    }
+                    @if (user.role=='Client') {
+                      <p class="fw-bold mb-1">Rol: Cliente</p>
+                    }
+                    @if (user.role=='Author') {
+                      <p class="fw-bold mb-1">Rol: Autor</p>
+                    }
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </td>
-
-        <td>
-          <button type="button" (click)="openShow(modalShow)" class="btn btn-primary btn-sm btn-rounded m-1">
-            <fa-icon [icon]="faEye"></fa-icon>
-          </button>
-          <button type="button" (click)="openEdit(modalEdit, user.id)" class="btn btn-success btn-sm btn-rounded m-1">
-            <fa-icon [icon]="faPencil"></fa-icon>
-          </button>
-          <button type="button" (click)="openDelete(modalDelete)" class="btn btn-danger btn-sm btn-rounded m-1">
-            <fa-icon [icon]="faTrash"></fa-icon>
-          </button>
-        </td>
-
-        <!--Modal show-->
-
-        <ng-template #modalShow let-modal>
-          <div class="modal-header">
-            <h4 class="modal-title" id="modalShow">Usuario: {{user.name}} {{user.surname}}</h4>
-            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-          </div>
-          <div class="modal-body lead">
+          </td>
+          <td>
+            <button type="button" (click)="openShow(modalShow)" class="btn btn-primary btn-sm btn-rounded m-1">
+              <fa-icon [icon]="faEye"></fa-icon>
+            </button>
+            <button type="button" (click)="openEdit(modalEdit, user.id)" class="btn btn-success btn-sm btn-rounded m-1">
+              <fa-icon [icon]="faPencil"></fa-icon>
+            </button>
+            <button type="button" (click)="openDelete(modalDelete)" class="btn btn-danger btn-sm btn-rounded m-1">
+              <fa-icon [icon]="faTrash"></fa-icon>
+            </button>
+          </td>
+          <!--Modal show-->
+          <ng-template #modalShow let-modal>
+            <div class="modal-header">
+              <h4 class="modal-title" id="modalShow">Usuario: {{user.name}} {{user.surname}}</h4>
+              <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+            </div>
+            <div class="modal-body lead">
               <div class="mb-3">
                 <label for="">Id: {{user.id}}</label>
               </div>
@@ -65,114 +69,125 @@
               <div class="mb-3">
                 <label for="">Teléfono: {{user.phoneNumber}}</label>
               </div>
-              <div class="mb-3" *ngIf="(user.role)=='Author'">
-                <label for="">Bio:  {{user.bio}}</label>
-              </div>
+              @if ((user.role)=='Author') {
+                <div class="mb-3">
+                  <label for="">Bio:  {{user.bio}}</label>
+                </div>
+              }
               <div class="mb-3">
                 <label for="">Email:  {{user.email}}</label>
               </div>
               <div class="mb-3">
-                <label for="" *ngIf="user.subscribed">Suscripto:  ¡Si!</label>
-                <label for="" *ngIf="!user.subscribed">Suscripto:  No :(</label>
+                @if (user.subscribed) {
+                  <label for="">Suscripto:  ¡Si!</label>
+                }
+                @if (!user.subscribed) {
+                  <label for="">Suscripto:  No :(</label>
+                }
               </div>
               <div class="mb-3">
-                <label *ngIf="(user.role)=='Admin'" for="">Rol:  Admin</label>
-                <label *ngIf="(user.role)=='Author'" for="">Rol:  Autor</label>
-                <label *ngIf="(user.role)=='Client'" for="">Rol:  Cliente</label>
+                @if ((user.role)=='Admin') {
+                  <label for="">Rol:  Admin</label>
+                }
+                @if ((user.role)=='Author') {
+                  <label for="">Rol:  Autor</label>
+                }
+                @if ((user.role)=='Client') {
+                  <label for="">Rol:  Cliente</label>
+                }
               </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-danger" (click)="modal.close('Close click')">Cerrar</button>
-          </div>
-        </ng-template>
-
-
-
-        <!--Modal delete-->
-
-        <ng-template #modalDelete let-modal>
-          <div class="modal-header">
-            <h4 class="modal-title" id="modalDelete">Borrar usuario</h4>
-            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-          </div>
-          <div class="modal-body lead">
-            <form>
-              <div class="mb-3">
-                <label for="">Esta seguro de que quiere borrar al usuario {{user.name}} {{user.surname}}</label>
-              </div>
-            </form>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-danger" (click)="deleteUser(user.id);modal.close('Confirm click')">Sí</button>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-outline-dark" (click)="modal.close('Close click')">Cancelar</button>
-          </div>
-        </ng-template>
-      </tr>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" (click)="modal.close('Close click')">Cerrar</button>
+            </div>
+          </ng-template>
+          <!--Modal delete-->
+          <ng-template #modalDelete let-modal>
+            <div class="modal-header">
+              <h4 class="modal-title" id="modalDelete">Borrar usuario</h4>
+              <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+            </div>
+            <div class="modal-body lead">
+              <form>
+                <div class="mb-3">
+                  <label for="">Esta seguro de que quiere borrar al usuario {{user.name}} {{user.surname}}</label>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" (click)="deleteUser(user.id);modal.close('Confirm click')">Sí</button>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-dark" (click)="modal.close('Close click')">Cancelar</button>
+            </div>
+          </ng-template>
+        </tr>
+      }
     </tbody>
   </table>
+</div>
+
+<!--Modal edit-->
+
+<ng-template #modalEdit let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modalEdit">Editar</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
   </div>
+  <div class="modal-body">
+    <form [formGroup]="editUserForm" (ngSubmit)="onSubmit()">
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="idControl" name="id" id="id" placeholder="Id de usuario">
+        <label for="id">Id</label>
+      </div>
 
-  <!--Modal edit-->
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="usernameControl" name="username" id="username" placeholder="Nombre de usuario">
+        <label for="username">Nombre de usuario</label>
+      </div>
 
-  <ng-template #modalEdit let-modal>
-    <div class="modal-header">
-      <h4 class="modal-title" id="modalEdit">Editar</h4>
-      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-    </div>
-    <div class="modal-body">
-      <form [formGroup]="editUserForm" (ngSubmit)="onSubmit()">
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="nameControl" name="name" id="name" placeholder="Nombre" class="form-control"/>
+        <label for="name">Nombre</label>
+      </div>
+
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="surnameControl" name="surname" id="surname" placeholder="Apellido" class="form-control"/>
+        <label for="surname">Apellido</label>
+      </div>
+
+      <div class="form-floating mb-2">
+        <input type="text"  formControlName="emailControl" name="email" id="email"  type="email" placeholder="Email" class="form-control"/>
+        <label for="email">Email</label>
+      </div>
+
+      <div class="form-floating mb-2">
+        <input formControlName="phoneNumberControl" name="phoneNumber" id="phoneNumber" placeholder="phoneNumber" type="text"class="form-control"/>
+        <label for="phone">Teléfono</label>
+      </div>
+
+      @if (user.role==='Author'||user.role==='Admin') {
         <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="idControl" name="id" id="id" placeholder="Id de usuario">
-          <label for="id">Id</label>
-        </div>
-
-        <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="usernameControl" name="username" id="username" placeholder="Nombre de usuario">
-          <label for="username">Nombre de usuario</label>
-        </div>
-
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="nameControl" name="name" id="name" placeholder="Nombre" class="form-control"/>
-          <label for="name">Nombre</label>
-        </div>
-
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="surnameControl" name="surname" id="surname" placeholder="Apellido" class="form-control"/>
-          <label for="surname">Apellido</label>
-        </div>
-
-        <div class="form-floating mb-2">
-          <input type="text"  formControlName="emailControl" name="email" id="email"  type="email" placeholder="Email" class="form-control"/>
-          <label for="email">Email</label>
-        </div>
-
-        <div class="form-floating mb-2">
-          <input formControlName="phoneNumberControl" name="phoneNumber" id="phoneNumber" placeholder="phoneNumber" type="text"class="form-control"/>
-          <label for="phone">Teléfono</label>
-        </div>
-
-        <div class="form-floating mb-2" *ngIf="user.role==='Author'||user.role==='Admin'">
           <textarea type="text" formControlName="bioControl" name="bio" id="bio" placeholder="Bio" class="form-control" style="height: 300px"></textarea>
           <label for="bio">Bio</label>
         </div>
-        <div class="form-check form-check-inline lead">
-          <input class="form-check-input" type="radio" formControlName="role" name="role" id="Admin" value="Admin">
-          <label class="form-check-label" for="Admin">Admin</label>
-        </div>
-        <div class="form-check form-check-inline lead">
-          <input class="form-check-input" type="radio" formControlName="role" name="role" id="Author" value="Author">
-          <label class="form-check-label" for="Author">Autor</label>
-        </div>
-        <div class="form-check form-check-inline lead">
-          <input class="form-check-input" type="radio" formControlName="role" name="role" id="Client" value="Client">
-          <label class="form-check-label" for="Client">Cliente</label>
-        </div>
-          <button type="submit" [disabled]="!editUserForm.valid" class="btn btn-primary float-end m-2">Enviar</button>
-      </form>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-dark" (click)="modal.close('Save click')">Cerrar</button>
-    </div>
-  </ng-template>
+      }
+      <div class="form-check form-check-inline lead">
+        <input class="form-check-input" type="radio" formControlName="role" name="role" id="Admin" value="Admin">
+        <label class="form-check-label" for="Admin">Admin</label>
+      </div>
+      <div class="form-check form-check-inline lead">
+        <input class="form-check-input" type="radio" formControlName="role" name="role" id="Author" value="Author">
+        <label class="form-check-label" for="Author">Autor</label>
+      </div>
+      <div class="form-check form-check-inline lead">
+        <input class="form-check-input" type="radio" formControlName="role" name="role" id="Client" value="Client">
+        <label class="form-check-label" for="Client">Cliente</label>
+      </div>
+      <button type="submit" [disabled]="!editUserForm.valid" class="btn btn-primary float-end m-2">Enviar</button>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="modal.close('Save click')">Cerrar</button>
+  </div>
+</ng-template>

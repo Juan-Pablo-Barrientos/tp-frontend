@@ -10,59 +10,71 @@
         <li class="nav-item">
           <a class="nav-link ps-3 ps-lg-2 text-white rounded-3" [routerLink]="'/'" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" routerLinkActive="bg-secondary" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
         </li>
-        <li class="nav-item" *ngIf='this.authService.isLoggedIn() == false'>
-          <a class="nav-link ps-3 ps-lg-2 text-white rounded-3" [routerLink]="'/login'" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+        @if (this.authService.isLoggedIn() == false) {
+          <li class="nav-item">
+            <a class="nav-link ps-3 ps-lg-2 text-white rounded-3" [routerLink]="'/login'" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
             routerLinkActive="bg-secondary">Iniciar sesión</a>
-        </li>
-        <li class="nav-item" *ngIf='this.authService.isLoggedIn() == false'>
-          <a class="nav-link ps-3 ps-lg-2 text-white rounded-3" [routerLink]="'/register'" data-bs-toggle="collapse"
+          </li>
+        }
+        @if (this.authService.isLoggedIn() == false) {
+          <li class="nav-item">
+            <a class="nav-link ps-3 ps-lg-2 text-white rounded-3" [routerLink]="'/register'" data-bs-toggle="collapse"
             data-bs-target=".navbar-collapse.show" routerLinkActive="bg-secondary">Registrarse</a>
-        </li>
+          </li>
+        }
 
-        <li class="nav-item dropdown d-lg-none" *ngIf="(this.authService.getUserRole()==='Author'||this.authService.getUserRole()==='Admin') && this.authService.isLoggedIn()">
-          <a class="nav-link ps-3 ps-lg-2 text-white" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
-            role="button" aria-expanded="false" [routerLink]="'/redactPost'" routerLinkActive="bg-secondary rounded-3">
-            Redactar noticia
-            <fa-icon [icon]="faPencil" ></fa-icon>
-          </a>
-        </li>
+        @if ((this.authService.getUserRole()==='Author'||this.authService.getUserRole()==='Admin') && this.authService.isLoggedIn()) {
+          <li class="nav-item dropdown d-lg-none">
+            <a class="nav-link ps-3 ps-lg-2 text-white" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+              role="button" aria-expanded="false" [routerLink]="'/redactPost'" routerLinkActive="bg-secondary rounded-3">
+              Redactar noticia
+              <fa-icon [icon]="faPencil" ></fa-icon>
+            </a>
+          </li>
+        }
 
-        <li class="nav-item dropdown d-lg-none" *ngIf="(this.router.url!=='/weatherForecast') && (weatherData?.length!=0)">
-          <a class="nav-link ps-3 ps-lg-2 text-white" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
-            role="button" aria-expanded="false" [routerLink]="'/weatherForecast'" routerLinkActive="bg-secondary rounded-3">
-            El tiempo
-            <fa-icon [icon]="faCloudSun" ></fa-icon>
-          </a>
-        </li>
+        @if ((this.router.url!=='/weatherForecast') && (weatherData?.length!=0)) {
+          <li class="nav-item dropdown d-lg-none">
+            <a class="nav-link ps-3 ps-lg-2 text-white" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+              role="button" aria-expanded="false" [routerLink]="'/weatherForecast'" routerLinkActive="bg-secondary rounded-3">
+              El tiempo
+              <fa-icon [icon]="faCloudSun" ></fa-icon>
+            </a>
+          </li>
+        }
 
-        <li class="nav-item dropdown" *ngIf='this.authService.isLoggedIn() == true'>
-          <a class="nav-link ps-3 ps-lg-2 dropdown-toggle text-white" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
-            role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Usuario
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" >
-            <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+        @if (this.authService.isLoggedIn() == true) {
+          <li class="nav-item dropdown">
+            <a class="nav-link ps-3 ps-lg-2 dropdown-toggle text-white" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Usuario
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" >
+              <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
               href="#" [routerLink]="['/user', this.authService.loggedUser?.id]" >Perfil</a></li>
-            <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" href="#"
-                (click)="logOut()">Salir</a></li>
-          </ul>
-        </li>
-        <li class="nav-item dropdown" *ngIf="this.authService.getUserRole() === 'Admin'">
-          <a class="nav-link ps-3 ps-lg-2 dropdown-toggle text-white" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
-            role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Panel de administrador
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-            <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+              <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" href="#"
+              (click)="logOut()">Salir</a></li>
+            </ul>
+          </li>
+        }
+        @if (this.authService.getUserRole() === 'Admin') {
+          <li class="nav-item dropdown">
+            <a class="nav-link ps-3 ps-lg-2 dropdown-toggle text-white" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Panel de administrador
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+              <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
               href="#" [routerLink]="'/userList'" >Listado de usuarios</a></li>
-            <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+              <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
               href="#" [routerLink]="'/provinceList'" >Listado de provincias</a></li>
-            <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+              <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
               href="#" [routerLink]="'/categoryList'" >Listado de categorías</a></li>
               <li><a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
-                href="#" [routerLink]="'/pollList'" >Listado de encuestas</a></li>
-          </ul>
-        </li>
+              href="#" [routerLink]="'/pollList'" >Listado de encuestas</a></li>
+            </ul>
+          </li>
+        }
 
         <li class="nav-item dropdown d-lg-none">
           <a class="nav-link ps-3 ps-lg-2 text-white dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
@@ -70,18 +82,20 @@
             Más populares 🔥
           </a>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-            <li *ngFor="let post of this.mostClickedPosts;let i=index">
-              <a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
+            @for (post of this.mostClickedPosts; track post; let i = $index) {
+              <li>
+                <a class="dropdown-item" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show"
                 [routerLink]="['/PostAuthor', post.id]">#{{i+1}} - {{post.title}}</a>
-            </li>
+              </li>
+            }
           </ul>
         </li>
       </ul>
       <form class="d-flex" role="search">
         <input class="form-control me-2" type="search" placeholder="Buscar noticia" name="searchbar" id="searchbar"
           [(ngModel)]="title" (keyup)="inputChange()">
-        <button (click)="search()" class="btn btn-secondary" type="submit">Buscar</button>
-      </form>
+          <button (click)="search()" class="btn btn-secondary" type="submit">Buscar</button>
+        </form>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>

@@ -3,11 +3,13 @@ import { DataService } from 'src/app/shared/services/data.service';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from 'src/app/auth/service/auth.service';
 import { faBullhorn, faPencil, faCloudSun } from '@fortawesome/free-solid-svg-icons';
-import { Route, Router } from '@angular/router';
+import { Route, Router, RouterLinkActive, RouterLink } from '@angular/router';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 @Component({
-  selector: 'app-navbar',
-  templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss'],
+    selector: 'app-navbar',
+    templateUrl: './navbar.component.html',
+    styleUrls: ['./navbar.component.scss'],
+    imports: [FaIconComponent, RouterLinkActive, RouterLink, FormsModule]
 })
 export class NavbarComponent implements OnInit {
   title: string = '';

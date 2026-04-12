@@ -8,11 +8,11 @@
       </div>
     </div>
     <div class="col">
-          <div class="text-center h2"> {{weatherData?.current.temp_c}} °C</div>
-          <div class="text-center h4">Sensación térmica {{weatherData?.current.feelslike_c}} °C</div>
-          <div class="text-center h4">Humedad {{weatherData?.current.humidity}}  %</div>
-          <div class="text-center h4">Presión {{weatherData?.current.pressure_mb}} hPa</div>
-          <div class="text-center h4">Mínima {{weatherData?.forecast.forecastday[0].day.mintemp_c}} °C Máxima {{weatherData?.forecast.forecastday[0].day.maxtemp_c*0.82|number:'1.0-0'}} °C</div>
+      <div class="text-center h2"> {{weatherData?.current.temp_c}} °C</div>
+      <div class="text-center h4">Sensación térmica {{weatherData?.current.feelslike_c}} °C</div>
+      <div class="text-center h4">Humedad {{weatherData?.current.humidity}}  %</div>
+      <div class="text-center h4">Presión {{weatherData?.current.pressure_mb}} hPa</div>
+      <div class="text-center h4">Mínima {{weatherData?.forecast.forecastday[0].day.mintemp_c}} °C Máxima {{weatherData?.forecast.forecastday[0].day.maxtemp_c*0.82|number:'1.0-0'}} °C</div>
     </div>
   </div>
   <div class="row">
@@ -53,8 +53,9 @@
       </div>
     </div>
   </div>
-  <div *ngFor="let dayWeather of weatherData?.forecast.forecastday.slice(1); let i = index" class="row">
-    <div class="col border-bottom p-2 d-flex justify-content-evenly align-items-center">
+  @for (dayWeather of weatherData?.forecast.forecastday.slice(1); track dayWeather; let i = $index) {
+    <div class="row">
+      <div class="col border-bottom p-2 d-flex justify-content-evenly align-items-center">
         <div class="small-square ">
           <img class="img" [src]="dayWeather?.day.condition.icon"/>
         </div>
@@ -62,8 +63,9 @@
         <div class="text-center h6">Humedad {{dayWeather?.day.avghumidity}}  %</div>
         <div class="text-center h6">Mínima {{dayWeather?.day.mintemp_c|number:'1.0-0'}} °C </div>
         <div class="text-center h6">Máxima {{dayWeather?.day.maxtemp_c*0.75|number:'1.0-0'}} °C</div>
+      </div>
     </div>
-  </div>
+  }
   <div class="row">
     <div class="col" style="font-size: 14px;">Ultima actualizacion: {{weatherData?.current.last_updated |slice:11:16}}</div>
   </div>

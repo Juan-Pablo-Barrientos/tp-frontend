@@ -1,30 +1,45 @@
 <div class="container-fluid">
   <div class="row mb-2">
-    <ngb-accordion #acc="ngbAccordion">
-      <ngb-panel class="lead"title="Filtros">
-        <ng-template ngbPanelContent>
-          <label class="lead">Categorias</label>
-          <form [formGroup]="filterForm">
-            <div class="d-block">
-              <div *ngFor="let category of categories" class="form-check form-check-inline">
-                  <input type="radio" class="me-2 form-check-input" formControlName="category" [id]="category.name" name="category" [value]="category.id"  (change)="filter()">
-                  <label class="fs-6 form-check-label"[for]="category.name">{{category.name}}</label>
-              </div>
-              <div>
-                <label class="lead " for="province">Provincia</label>
-                <select class="form-select mb-2" formControlName="province" name="province" id="province" aria-label="Default select example" (change)="filter()">
-                  <option value='' selected>Seleccione provincia</option>
-                  <option *ngFor="let province of provinces" [value]="province.id">{{province.name}}</option>
-                </select>
-              </div>
-            </div>
-          </form>
-          <button type="button" class="btn btn-secondary m-2" (click)="cleanFilter()">Limpiar filtros</button>
-        </ng-template>
-      </ngb-panel>
-    </ngb-accordion>
+    <div ngbAccordion class="w-100" #acc="ngbAccordion">
+      <div ngbAccordionItem>
+        <h2 ngbAccordionHeader>
+          <button ngbAccordionButton class="lead">Filtros</button>
+        </h2>
+        <div ngbAccordionCollapse>
+          <div ngbAccordionBody>
+            <ng-template>
+              <label class="lead">Categorias</label>
+              <form [formGroup]="filterForm">
+                <div class="d-block">
+                  @for (category of categories; track category) {
+                  <div class="form-check form-check-inline">
+                    <input type="radio" class="me-2 form-check-input" formControlName="category" [id]="category.name"
+                      name="category" [value]="category.id" (change)="filter()">
+                    <label class="fs-6 form-check-label" [for]="category.name">{{category.name}}</label>
+                  </div>
+                  }
+                  <div>
+                    <label class="lead " for="province">Provincia</label>
+                    <select class="form-select mb-2" formControlName="province" name="province" id="province"
+                      aria-label="Default select example" (change)="filter()">
+                      <option value='' selected>Seleccione provincia</option>
+                      @for (province of provinces; track province) {
+                      <option [value]="province.id">{{province.name}}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+              </form>
+              <button type="button" class="btn btn-secondary m-2" (click)="cleanFilter()">Limpiar filtros</button>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="row">
-    <app-card class="col-12 col-sm-6 mb-4 p-5'" *ngFor="let post of dataService.posts; even as even" [post]="post"></app-card>
+    @for (post of dataService.posts; track post; let even = $even) {
+    <app-card class="col-12 col-sm-6 mb-4 p-5'" [post]="post"></app-card>
+    }
   </div>
 </div>

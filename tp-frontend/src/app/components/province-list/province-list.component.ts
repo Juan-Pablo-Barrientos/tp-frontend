@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { FormGroup, FormControl, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { faTrash, faPencil, faEye } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -8,11 +8,13 @@ import { ToastrService } from 'ngx-toastr';
 import { Province } from 'src/app/models/province';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
 import { DataService } from 'src/app/shared/services/data.service';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 @Component({
-  selector: 'app-province-list',
-  templateUrl: './province-list.component.html',
-  styleUrls: ['./province-list.component.scss']
+    selector: 'app-province-list',
+    templateUrl: './province-list.component.html',
+    styleUrls: ['./province-list.component.scss'],
+    imports: [FaIconComponent, FormsModule, ReactiveFormsModule]
 })
 export class ProvinceListComponent implements OnInit {
   faTrash = faTrash;

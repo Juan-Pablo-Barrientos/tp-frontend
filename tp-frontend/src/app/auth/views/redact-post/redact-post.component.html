@@ -9,63 +9,85 @@
           <label for="name" class="form-label fw-bold">Título</label>
           <input type="text" formControlName="titleControl" name="title" id="title" placeholder="Título"
             class="form-control" />
-          <div *ngIf="createPostForm.controls.titleControl.touched && createPostForm.controls.titleControl.invalid"
-            class="mt-2 error-label">
-            <span *ngIf="createPostForm.controls.titleControl.errors.required">Título requerido.</span>
+            @if (createPostForm.controls.titleControl.touched && createPostForm.controls.titleControl.invalid) {
+              <div
+                class="mt-2 error-label">
+                @if (createPostForm.controls.titleControl.errors.required) {
+                  <span>Título requerido.</span>
+                }
+              </div>
+            }
           </div>
-        </div>
-        <div class="form-group mb-2">
-          <label class="form-label fw-bold" for="category">Categoría</label>
-          <select class="form-select mb-2" formControlName="categoryControl" name="category" id="category"
-            aria-label="Default select example">
-            <option value='' selected>Seleccione categoría</option>
-            <option *ngFor="let category of categories" [value]="category.id">{{category.name}}</option>
-          </select>
-          <div
-            *ngIf="createPostForm.controls.categoryControl.touched && createPostForm.controls.categoryControl.invalid"
-            class="mt-2 error-label">
-            <span *ngIf="createPostForm.controls.categoryControl.errors.required">Categoría requerida.</span>
+          <div class="form-group mb-2">
+            <label class="form-label fw-bold" for="category">Categoría</label>
+            <select class="form-select mb-2" formControlName="categoryControl" name="category" id="category"
+              aria-label="Default select example">
+              <option value='' selected>Seleccione categoría</option>
+              @for (category of categories; track category) {
+                <option [value]="category.id">{{category.name}}</option>
+              }
+            </select>
+            @if (createPostForm.controls.categoryControl.touched && createPostForm.controls.categoryControl.invalid) {
+              <div
+                class="mt-2 error-label">
+                @if (createPostForm.controls.categoryControl.errors.required) {
+                  <span>Categoría requerida.</span>
+                }
+              </div>
+            }
           </div>
-        </div>
 
-        <div class="form-group mb-2">
-          <label class="form-label fw-bold" for="category">Provincia</label>
-          <select class="form-select mb-2" formControlName="provinceControl" name="province" id="province"
-            aria-label="Default select example">
-            <option value='' selected>Seleccione provincia</option>
-            <option *ngFor="let province of provinces" [value]="province.id">{{province.name}}</option>
-          </select>
-          <div
-            *ngIf="createPostForm.controls.provinceControl.touched && createPostForm.controls.provinceControl.invalid"
-            class="mt-2 error-label">
-            <span *ngIf="createPostForm.controls.provinceControl.errors.required">Provincia requerida.</span>
+          <div class="form-group mb-2">
+            <label class="form-label fw-bold" for="category">Provincia</label>
+            <select class="form-select mb-2" formControlName="provinceControl" name="province" id="province"
+              aria-label="Default select example">
+              <option value='' selected>Seleccione provincia</option>
+              @for (province of provinces; track province) {
+                <option [value]="province.id">{{province.name}}</option>
+              }
+            </select>
+            @if (createPostForm.controls.provinceControl.touched && createPostForm.controls.provinceControl.invalid) {
+              <div
+                class="mt-2 error-label">
+                @if (createPostForm.controls.provinceControl.errors.required) {
+                  <span>Provincia requerida.</span>
+                }
+              </div>
+            }
           </div>
-        </div>
 
-        <div class="mb-5">
-          <label class="form-label fw-bold" for="body">Cuerpo de la noticia</label>
-          <textarea type="text" formControlName="bodyControl" name="body" id="body" placeholder="Cuerpo de la noticia"
+          <div class="mb-5">
+            <label class="form-label fw-bold" for="body">Cuerpo de la noticia</label>
+            <textarea type="text" formControlName="bodyControl" name="body" id="body" placeholder="Cuerpo de la noticia"
             class="form-control" style="height: 300px"></textarea>
-          <div *ngIf="createPostForm.controls.bodyControl.touched && createPostForm.controls.bodyControl.invalid"
-            class="mt-2 error-label">
-            <span *ngIf="createPostForm.controls.bodyControl.errors.required">Cuerpo de la noticia requerido.</span>
+            @if (createPostForm.controls.bodyControl.touched && createPostForm.controls.bodyControl.invalid) {
+              <div
+                class="mt-2 error-label">
+                @if (createPostForm.controls.bodyControl.errors.required) {
+                  <span>Cuerpo de la noticia requerido.</span>
+                }
+              </div>
+            }
           </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold" for="file">Imagen</label>
+            <input accept=".jpg,.jpeg,.png" formControlName="file" id="file" name="file" type="file" class="form-control"
+              (change)="onFileChange($event)">
+              @if (createPostForm.controls.file.touched && createPostForm.controls.file.invalid) {
+                <div
+                  class="mt-2 error-label">
+                  @if (createPostForm.controls.file.errors.required) {
+                    <span>Archivo requerido.</span>
+                  }
+                </div>
+              }
+            </div>
+            <div class="d-flex flex-row justify-content-end">
+              <button type="button" (click)="resetAddPost()" class="btn btn-secondary m-2">Limpiar campos</button>
+              <button type="submit"
+              class="btn btn-primary text-white float-end m-2">Guardar</button>
+            </div>
+          </form>
         </div>
-        <div class="mb-3">
-          <label class="form-label fw-bold" for="file">Imagen</label>
-          <input accept=".jpg,.jpeg,.png" formControlName="file" id="file" name="file" type="file" class="form-control"
-            (change)="onFileChange($event)">
-          <div *ngIf="createPostForm.controls.file.touched && createPostForm.controls.file.invalid"
-            class="mt-2 error-label">
-            <span *ngIf="createPostForm.controls.file.errors.required">Archivo requerido.</span>
-          </div>
-        </div>
-        <div class="d-flex flex-row justify-content-end">
-          <button type="button" (click)="resetAddPost()" class="btn btn-secondary m-2">Limpiar campos</button>
-          <button type="submit"
-            class="btn btn-primary text-white float-end m-2">Guardar</button>
-        </div>
-      </form>
+      </div>
     </div>
-  </div>
-</div>

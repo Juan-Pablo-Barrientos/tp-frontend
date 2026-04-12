@@ -1,26 +1,38 @@
 <div class="row my-3 px-3 py-4 shadow-lg rounded-3">
-    <div *ngIf="user.path_img" class="col-12 col-sm-6">
+  @if (user.path_img) {
+    <div class="col-12 col-sm-6">
       <img  class="rounded-3 img-fluid" [src]="user.path_img" alt="acá va la foto más adelante">
     </div>
-    <div class="col-12 col-sm-6 d-flex flex-column justify-content-between">
-      <div class="row mb-3">
-        <h1>{{user.name}} <small class="text-muted">({{user.surname}})</small><a *ngIf="this.authService.loggedUser?.role==='Admin' || this.authService.loggedUser?.id===user.id" [routerLink]="['/editUser', user.id]"><fa-icon [icon]="faPencil" size="xs"></fa-icon></a></h1>
-        <p *ngIf="user.role==='Client'">Cliente</p>
-        <p *ngIf="user.role==='Admin'||user.role==='Author'">Autor</p>
-        <p>{{user.bio}}</p>
-      </div>
-      <div class="row">
-        <div class="col-12 col-sm-7 mb-2 mb-sm-0">
-          <button routerLink="/" class="btn btn-primary text-white w-100">Volver</button>
-          <button *ngIf="this.authService.loggedUser?.id===idUser" (click)="openPasswordChange(changePasswordModal)"  class="float-end btn btn-primary m-2 lead">
+  }
+  <div class="col-12 col-sm-6 d-flex flex-column justify-content-between">
+    <div class="row mb-3">
+      <h1>{{user.name}} <small class="text-muted">({{user.surname}})</small>@if (this.authService.loggedUser?.role==='Admin' || this.authService.loggedUser?.id===user.id) {
+      <a [routerLink]="['/editUser', user.id]"><fa-icon [icon]="faPencil" size="xs"></fa-icon></a>
+    }</h1>
+    @if (user.role==='Client') {
+      <p>Cliente</p>
+    }
+    @if (user.role==='Admin'||user.role==='Author') {
+      <p>Autor</p>
+    }
+    <p>{{user.bio}}</p>
+  </div>
+  <div class="row">
+    <div class="col-12 col-sm-7 mb-2 mb-sm-0">
+      <button routerLink="/" class="btn btn-primary text-white w-100">Volver</button>
+      @if (this.authService.loggedUser?.id===idUser) {
+        <button (click)="openPasswordChange(changePasswordModal)"  class="float-end btn btn-primary m-2 lead">
           <fa-icon [icon]="faPencil"></fa-icon> Cambiar contraseña</button>
+        }
       </div>
     </div>
   </div>
 </div>
 <div class="container mt-3">
   <div class="row">
-    <app-card class="col-12 col-sm-6 mb-4" *ngFor="let post of posts" [post]="post"></app-card>
+    @for (post of posts; track post) {
+      <app-card class="col-12 col-sm-6 mb-4" [post]="post"></app-card>
+    }
   </div>
 </div>
 

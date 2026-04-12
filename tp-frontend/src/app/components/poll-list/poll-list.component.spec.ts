@@ -8,8 +8,8 @@ describe('PollListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PollListComponent ]
-    })
+    imports: [PollListComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(PollListComponent);

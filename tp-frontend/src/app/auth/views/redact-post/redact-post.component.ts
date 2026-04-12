@@ -1,15 +1,16 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ValidationErrors, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { DataService } from 'src/app/shared/services/data.service';
 import { AuthService } from '../../service/auth.service';
 
 @Component({
-  selector: 'app-redact-post',
-  templateUrl: './redact-post.component.html',
-  styleUrls: ['./redact-post.component.scss']
+    selector: 'app-redact-post',
+    templateUrl: './redact-post.component.html',
+    styleUrls: ['./redact-post.component.scss'],
+    imports: [FormsModule, ReactiveFormsModule]
 })
 export class RedactPostComponent implements OnInit {
   createPostForm: any;

@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { AbstractControl, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { faPencil } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -11,11 +11,14 @@ import { Post } from 'src/app/models/post';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
 import { User } from 'src/app/models/user';
 import { DataService } from 'src/app/shared/services/data.service';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { CardComponent } from '../card/card.component';
 
 @Component({
-  selector: 'app-user',
-  templateUrl: './user.component.html',
-  styleUrls: ['./user.component.scss']
+    selector: 'app-user',
+    templateUrl: './user.component.html',
+    styleUrls: ['./user.component.scss'],
+    imports: [RouterLink, FaIconComponent, CardComponent, FormsModule, ReactiveFormsModule]
 })
 export class UserComponent implements OnInit {
   faPencil=faPencil

@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { FormGroup, FormControl, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { faEye, faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -9,11 +9,13 @@ import { Category } from 'src/app/models/category';
 import { Poll } from 'src/app/models/poll';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
 import { DataService } from 'src/app/shared/services/data.service';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 @Component({
-  selector: 'app-poll-list',
-  templateUrl: './poll-list.component.html',
-  styleUrls: ['./poll-list.component.scss']
+    selector: 'app-poll-list',
+    templateUrl: './poll-list.component.html',
+    styleUrls: ['./poll-list.component.scss'],
+    imports: [FaIconComponent, FormsModule, ReactiveFormsModule]
 })
 export class PollListComponent implements OnInit {
   faTrash = faTrash;

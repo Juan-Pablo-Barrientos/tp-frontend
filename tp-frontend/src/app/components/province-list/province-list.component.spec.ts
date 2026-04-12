@@ -8,8 +8,8 @@ describe('ProvinceListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProvinceListComponent ]
-    })
+    imports: [ProvinceListComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(ProvinceListComponent);

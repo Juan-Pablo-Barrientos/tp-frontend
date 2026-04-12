@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { DataService } from 'src/app/shared/services/data.service';
+import { SpinnerComponent } from '../../shared/components/spinner/spinner.component';
+import { SlicePipe, DecimalPipe } from '@angular/common';
 
 @Component({
-  selector: 'app-weather',
-  templateUrl: './weather.component.html',
-  styleUrls: ['./weather.component.scss']
+    selector: 'app-weather',
+    templateUrl: './weather.component.html',
+    styleUrls: ['./weather.component.scss'],
+    imports: [SpinnerComponent, SlicePipe, DecimalPipe]
 })
 export class WeatherComponent implements OnInit {
   weatherData:any;

@@ -21,35 +21,33 @@
 
 
 
-      <tr *ngFor="let poll of polls">
-        <td>
-          <div class="d-flex align-items-center">
-            <div class="ms-3">
-              <p class="fw-bold mb-1">{{poll.description}}</p>
+      @for (poll of polls; track poll) {
+        <tr>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="ms-3">
+                <p class="fw-bold mb-1">{{poll.description}}</p>
+              </div>
             </div>
-          </div>
-        </td>
-        <td>
-
-          <button type="button" (click)="openShow(modalShow)" class="btn btn-primary btn-sm btn-rounded m-1">
-            <fa-icon [icon]="faEye"></fa-icon>
-          </button>
-          <button type="button" (click)="openEdit(modalEdit, poll.id)" class="btn btn-success btn-sm btn-rounded m-1">
-            <fa-icon [icon]="faPencil"></fa-icon>
-          </button>
-          <button type="button" (click)="openDelete(modalDelete)" class="btn btn-danger btn-sm btn-rounded m-1">
-            <fa-icon [icon]="faTrash"></fa-icon>
-          </button>
-        </td>
-
-        <!--Modal show-->
-
-        <ng-template #modalShow let-modal>
-          <div class="modal-header">
-            <h4 class="modal-title" id="modalShow">Encuesta: {{poll.description}}</h4>
-            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-          </div>
-          <div class="modal-body lead">
+          </td>
+          <td>
+            <button type="button" (click)="openShow(modalShow)" class="btn btn-primary btn-sm btn-rounded m-1">
+              <fa-icon [icon]="faEye"></fa-icon>
+            </button>
+            <button type="button" (click)="openEdit(modalEdit, poll.id)" class="btn btn-success btn-sm btn-rounded m-1">
+              <fa-icon [icon]="faPencil"></fa-icon>
+            </button>
+            <button type="button" (click)="openDelete(modalDelete)" class="btn btn-danger btn-sm btn-rounded m-1">
+              <fa-icon [icon]="faTrash"></fa-icon>
+            </button>
+          </td>
+          <!--Modal show-->
+          <ng-template #modalShow let-modal>
+            <div class="modal-header">
+              <h4 class="modal-title" id="modalShow">Encuesta: {{poll.description}}</h4>
+              <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+            </div>
+            <div class="modal-body lead">
               <div class="mb-3">
                 <label for="">Id: {{poll.id}}</label>
               </div>
@@ -68,209 +66,221 @@
               <div class="mb-3">
                 <label for="">Opción 2: {{poll.poll_values[1].description}}</label>
               </div>
-              <div class="mb-3" *ngIf="poll.poll_values[2]">
-                <label for="">Opción 3: {{poll.poll_values[2].description}}</label>
-              </div>
-              <div class="mb-3" *ngIf="poll.poll_values[3]">
-                <label for="">Opción 4: {{poll.poll_values[3].description}}</label>
-              </div>
-              <div class="mb-3" *ngIf="poll.poll_values[4]">
-                <label for="">Opción 5: {{poll.poll_values[4].description}}</label>
-              </div>
-
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-danger" (click)="modal.close('Close click')">Cerrar</button>
-          </div>
-        </ng-template>
-
-
-
-        <!--Modal delete-->
-
-        <ng-template #modalDelete let-modal>
-          <div class="modal-header">
-            <h4 class="modal-title" id="modalDelete">Borrar encuesta</h4>
-            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-          </div>
-          <div class="modal-body lead">
-            <form>
-              <div class="mb-3">
-                <label for="dateOfBirth">Está seguro de que quiere borrar la encuesta {{poll.description}}</label>
-              </div>
-            </form>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-danger" (click)="deletePoll(poll.id);modal.close('Confirm click')">Sí</button>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-outline-dark" (click)="modal.close('Close click')">Cancelar</button>
-          </div>
-        </ng-template>
-      </tr>
+              @if (poll.poll_values[2]) {
+                <div class="mb-3">
+                  <label for="">Opción 3: {{poll.poll_values[2].description}}</label>
+                </div>
+              }
+              @if (poll.poll_values[3]) {
+                <div class="mb-3">
+                  <label for="">Opción 4: {{poll.poll_values[3].description}}</label>
+                </div>
+              }
+              @if (poll.poll_values[4]) {
+                <div class="mb-3">
+                  <label for="">Opción 5: {{poll.poll_values[4].description}}</label>
+                </div>
+              }
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" (click)="modal.close('Close click')">Cerrar</button>
+            </div>
+          </ng-template>
+          <!--Modal delete-->
+          <ng-template #modalDelete let-modal>
+            <div class="modal-header">
+              <h4 class="modal-title" id="modalDelete">Borrar encuesta</h4>
+              <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+            </div>
+            <div class="modal-body lead">
+              <form>
+                <div class="mb-3">
+                  <label for="dateOfBirth">Está seguro de que quiere borrar la encuesta {{poll.description}}</label>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" (click)="deletePoll(poll.id);modal.close('Confirm click')">Sí</button>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-dark" (click)="modal.close('Close click')">Cancelar</button>
+            </div>
+          </ng-template>
+        </tr>
+      }
     </tbody>
   </table>
+</div>
+
+<!--Modal edit-->
+
+<ng-template #modalEdit let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modalEdit">Editar</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
   </div>
+  <div class="modal-body">
+    <form [formGroup]="editPollForm" (ngSubmit)="onSubmitEdit()">
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="idControl" name="id" id="id" placeholder="id">
+        <label for="id">Id</label>
+      </div>
 
-  <!--Modal edit-->
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="descriptionEditControl" name="description" id="description" placeholder="Descripción">
+        <label for="name">Descripción</label>
+      </div>
 
-  <ng-template #modalEdit let-modal>
-    <div class="modal-header">
-      <h4 class="modal-title" id="modalEdit">Editar</h4>
-      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-    </div>
-    <div class="modal-body">
-      <form [formGroup]="editPollForm" (ngSubmit)="onSubmitEdit()">
-        <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="idControl" name="id" id="id" placeholder="id">
-          <label for="id">Id</label>
-        </div>
+      <div class="form-control mb-2">
+        <label class="me-2 mb-2"for="day">Fecha </label>
+        <input type="date" formControlName="dateEditControl" id="date" name="date" [min]="minDate" (change)="onDateChange()" [max]="maxDate">
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="descriptionEditControl" name="description" id="description" placeholder="Descripción">
-          <label for="name">Descripción</label>
-        </div>
-
-        <div class="form-control mb-2">
-          <label class="me-2 mb-2"for="day">Fecha </label>
-          <input type="date" formControlName="dateEditControl" id="date" name="date" [min]="minDate" (change)="onDateChange()" [max]="maxDate">
-        </div>
-
-        <div class="form-group mb-2">
-          <label class="form-label fw-bold" for="category">Categoría</label>
-          <select class="form-select mb-2" formControlName="categoryEditControl" name="category" id="category"
-            aria-label="Default select example">
-            <option value='' selected>Seleccione categoría</option>
-            <option *ngFor="let category of categories" [value]="category.id">{{category.name}}</option>
-          </select>
+      <div class="form-group mb-2">
+        <label class="form-label fw-bold" for="category">Categoría</label>
+        <select class="form-select mb-2" formControlName="categoryEditControl" name="category" id="category"
+          aria-label="Default select example">
+          <option value='' selected>Seleccione categoría</option>
+          @for (category of categories; track category) {
+            <option [value]="category.id">{{category.name}}</option>
+          }
+        </select>
+        @if (editPollForm.controls.categoryEditControl.touched && editPollForm.controls.categoryEditControl.invalid) {
           <div
-            *ngIf="editPollForm.controls.categoryEditControl.touched && editPollForm.controls.categoryEditControl.invalid"
             class="mt-2 error-label">
-            <span *ngIf="editPollForm.controls.categoryEditControl.errors.required">Categoría requerida.</span>
+            @if (editPollForm.controls.categoryEditControl.errors.required) {
+              <span>Categoría requerida.</span>
+            }
           </div>
-        </div>
-        <label class="form-label fw-bold">Opciones</label>
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option1EditControl" name="option1" id="option1" placeholder="Opcion 1" class="form-control"/>
-          <label for="name">Opción 1 (Requerida)</label>
-        </div>
-        <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="option1EditId" name="option1id" id="option1id" placeholder="id" hidden>
-          <label for="id">Id</label>
-        </div>
+        }
+      </div>
+      <label class="form-label fw-bold">Opciones</label>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option1EditControl" name="option1" id="option1" placeholder="Opcion 1" class="form-control"/>
+        <label for="name">Opción 1 (Requerida)</label>
+      </div>
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="option1EditId" name="option1id" id="option1id" placeholder="id" hidden>
+        <label for="id">Id</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option2EditControl" name="option2" id="option2" placeholder="Opcion 2" class="form-control"/>
-          <label for="name">Opción 2 (Requerida)</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option2EditControl" name="option2" id="option2" placeholder="Opcion 2" class="form-control"/>
+        <label for="name">Opción 2 (Requerida)</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="option2EditId" name="option2id" id="option2id" placeholder="id" hidden>
-          <label for="id">Id</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="option2EditId" name="option2id" id="option2id" placeholder="id" hidden>
+        <label for="id">Id</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option3EditControl" name="option3" id="option3" placeholder="Opcion 3" class="form-control"/>
-          <label for="name">Opción 3 (Opcional)</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option3EditControl" name="option3" id="option3" placeholder="Opcion 3" class="form-control"/>
+        <label for="name">Opción 3 (Opcional)</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="option3EditId" name="option3id" id="option3id" placeholder="id" hidden>
-          <label for="id">Id</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="option3EditId" name="option3id" id="option3id" placeholder="id" hidden>
+        <label for="id">Id</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option4EditControl" name="option4" id="option4" placeholder="Opcion 4" class="form-control"/>
-          <label for="name">Opción 4 (Opcional)</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option4EditControl" name="option4" id="option4" placeholder="Opcion 4" class="form-control"/>
+        <label for="name">Opción 4 (Opcional)</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="option4EditId" name="option4id" id="option4id" placeholder="id" hidden>
-          <label for="id">Id</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="option4EditId" name="option4id" id="option4id" placeholder="id" hidden>
+        <label for="id">Id</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option5EditControl" name="option5" id="option5" placeholder="Opcion 5" class="form-control"/>
-          <label for="name">Opción 5 (Opcional)</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option5EditControl" name="option5" id="option5" placeholder="Opcion 5" class="form-control"/>
+        <label for="name">Opción 5 (Opcional)</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" value="" class="form-control" formControlName="option5EditId" name="option5id" id="option5id" placeholder="id" hidden>
-          <label for="id">Id</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" value="" class="form-control" formControlName="option5EditId" name="option5id" id="option5id" placeholder="id" hidden>
+        <label for="id">Id</label>
+      </div>
 
-        <button type="submit" [disabled]="!editPollForm.valid" class="btn btn-primary float-end m-2">Enviar</button>
-      </form>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-dark" (click)="modal.close('Save click')">Cerrar</button>
-    </div>
-  </ng-template>
+      <button type="submit" [disabled]="!editPollForm.valid" class="btn btn-primary float-end m-2">Enviar</button>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="modal.close('Save click')">Cerrar</button>
+  </div>
+</ng-template>
 
-  <!--Modal create-->
+<!--Modal create-->
 
-  <ng-template #modalCreate let-modal>
-    <div class="modal-header">
-      <h4 class="modal-title" id="modalCreate">Crear encuesta</h4>
-      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
-    </div>
-    <div class="modal-body">
-      <form [formGroup]="createPollForm" (ngSubmit)="onSubmit()">
+<ng-template #modalCreate let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modalCreate">Crear encuesta</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="createPollForm" (ngSubmit)="onSubmit()">
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="descriptionControl" name="description" id="description" placeholder="descripción" class="form-control"/>
-          <label for="name">Descripción</label>
-        </div>
-        <div class="form-control mb-2">
-          <label class="me-2 mb-2"for="day">Fecha </label>
-          <input type="date" formControlName="dateControl" id="date" name="date" [min]="minDate" (change)="onDateChange()" [max]="maxDate">
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="descriptionControl" name="description" id="description" placeholder="descripción" class="form-control"/>
+        <label for="name">Descripción</label>
+      </div>
+      <div class="form-control mb-2">
+        <label class="me-2 mb-2"for="day">Fecha </label>
+        <input type="date" formControlName="dateControl" id="date" name="date" [min]="minDate" (change)="onDateChange()" [max]="maxDate">
+      </div>
 
-        <div class="form-group mb-2">
-          <label class="form-label fw-bold" for="category">Categoría</label>
-          <select class="form-select mb-2" formControlName="categoryControl" name="category" id="category"
-            aria-label="Default select example">
-            <option value='' selected>Seleccione categoría</option>
-            <option *ngFor="let category of categories" [value]="category.id">{{category.name}}</option>
-          </select>
+      <div class="form-group mb-2">
+        <label class="form-label fw-bold" for="category">Categoría</label>
+        <select class="form-select mb-2" formControlName="categoryControl" name="category" id="category"
+          aria-label="Default select example">
+          <option value='' selected>Seleccione categoría</option>
+          @for (category of categories; track category) {
+            <option [value]="category.id">{{category.name}}</option>
+          }
+        </select>
+        @if (createPollForm.controls.categoryControl.touched && createPollForm.controls.categoryControl.invalid) {
           <div
-            *ngIf="createPollForm.controls.categoryControl.touched && createPollForm.controls.categoryControl.invalid"
             class="mt-2 error-label">
-            <span *ngIf="createPollForm.controls.categoryControl.errors.required">Categoría requerida.</span>
+            @if (createPollForm.controls.categoryControl.errors.required) {
+              <span>Categoría requerida.</span>
+            }
           </div>
-        </div>
-        <label class="form-label fw-bold">Opciones</label>
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option1Control" name="option1" id="option1" placeholder="Opcion 1" class="form-control"/>
-          <label for="name">Opcion 1 (Requerida)</label>
-        </div>
+        }
+      </div>
+      <label class="form-label fw-bold">Opciones</label>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option1Control" name="option1" id="option1" placeholder="Opcion 1" class="form-control"/>
+        <label for="name">Opcion 1 (Requerida)</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option2Control" name="option2" id="option2" placeholder="Opcion 2" class="form-control"/>
-          <label for="name">Opcion 2 (Requerida)</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option2Control" name="option2" id="option2" placeholder="Opcion 2" class="form-control"/>
+        <label for="name">Opcion 2 (Requerida)</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option3Control" name="option3" id="option3" placeholder="Opcion 3" class="form-control"/>
-          <label for="name">Opcion 3 (Opcional)</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option3Control" name="option3" id="option3" placeholder="Opcion 3" class="form-control"/>
+        <label for="name">Opcion 3 (Opcional)</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option4Control" name="option4" id="option4" placeholder="Opcion 4" class="form-control"/>
-          <label for="name">Opcion 4 (Opcional)</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option4Control" name="option4" id="option4" placeholder="Opcion 4" class="form-control"/>
+        <label for="name">Opcion 4 (Opcional)</label>
+      </div>
 
-        <div class="form-floating mb-2">
-          <input type="text" formControlName="option5Control" name="option5" id="option5" placeholder="Opcion 5" class="form-control"/>
-          <label for="name">Opcion 5 (Opcional)</label>
-        </div>
+      <div class="form-floating mb-2">
+        <input type="text" formControlName="option5Control" name="option5" id="option5" placeholder="Opcion 5" class="form-control"/>
+        <label for="name">Opcion 5 (Opcional)</label>
+      </div>
 
-        <button type="button"(click)="resetCreate()"  class="btn btn-secondary m-2">Limpiar campos</button>
+      <button type="button"(click)="resetCreate()"  class="btn btn-secondary m-2">Limpiar campos</button>
 
-        <button type="submit" [disabled]="!createPollForm.valid" class="btn btn-primary float-end m-2">Guardar</button>
-      </form>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-dark" (click)="modal.close('Save click')">Cerrar</button>
-    </div>
-  </ng-template>
+      <button type="submit" [disabled]="!createPollForm.valid" class="btn btn-primary float-end m-2">Guardar</button>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="modal.close('Save click')">Cerrar</button>
+  </div>
+</ng-template>
