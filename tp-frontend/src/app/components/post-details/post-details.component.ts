@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -11,11 +12,19 @@ import { faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { FormsModule } from '@angular/forms';
+
+interface PostComment {
+  id: string;
+  author: string;
+  text: string;
+  rating: number;
+  date: string;
+}
 @Component({
     selector: 'app-post-details',
     templateUrl: './post-details.component.html',
     styleUrls: ['./post-details.component.scss'],
-    imports: [RouterLink, FaIconComponent, FormsModule]
+    imports: [CommonModule, RouterLink, FaIconComponent, FormsModule]
 })
 export class PostDetailsComponent implements OnInit {
   faTrash=faTrash
@@ -23,6 +32,9 @@ export class PostDetailsComponent implements OnInit {
   postDetails: Post = new Post();
   idPost : string;
   routeSubscription: any;
+  comments: PostComment[] = [];
+  newCommentText = '';
+  newCommentRating = 5;
   constructor(private dataService: DataService, private router:Router, private route: ActivatedRoute, public authService:AuthService, private toastr:ToastrService, private modalService:NgbModal) {
   this.idPost = this.route.snapshot.paramMap.get("id")!;
   }
@@ -34,6 +46,7 @@ export class PostDetailsComponent implements OnInit {
       this.dataService.getPostsByIdWithAuthor(parseInt(this.idPost)).subscribe((response: RequestResponse<Post>) => {
         this.postDetails = response.data;
       });
+      this.loadComments();
       });
   }
 
@@ -51,5 +64,38 @@ export class PostDetailsComponent implements OnInit {
 openDelete(content: any) {
   this.modalService.open(content, {ariaLabelledBy: 'modalDelete'}).result
 }
+
+  averageRating(): number {
+    if (!this.comments.length) { return 0; }
+    return this.comments.reduce((acc, c) => acc + c.rating, 0) / this.comments.length;
+  }
+
+  // shortcut: backend sin endpoint de comentarios/reviews, se guarda local por post; migrar a API cuando exista POST /posts/:id/comments.
+  private commentsKey(): string {
+    return `post-comments-${this.idPost}`;
+  }
+
+  loadComments(): void {
+    try {
+      this.comments = JSON.parse(localStorage.getItem(this.commentsKey()) ?? '[]');
+    } catch {
+      this.comments = [];
+    }
+  }
+
+  addComment(): void {
+    const text = this.newCommentText.trim();
+    if (!text) { return; }
+    const rating = Math.min(5, Math.max(1, Number(this.newCommentRating) || 5));
+    this.comments = [{ id: `${Date.now()}`, author: this.authService.loggedUser?.username ?? 'Anónimo', text, rating, date: new Date().toISOString() }, ...this.comments];
+    localStorage.setItem(this.commentsKey(), JSON.stringify(this.comments));
+    this.newCommentText = '';
+    this.newCommentRating = 5;
+  }
+
+  deleteComment(id: string): void {
+    this.comments = this.comments.filter((c) => c.id !== id);
+    localStorage.setItem(this.commentsKey(), JSON.stringify(this.comments));
+  }
 
 }
