@@ -34,9 +34,7 @@ export class NavbarComponent implements OnInit {
   }
 
   search() {
-    this.dataService.getPosts(this.title,null,null).subscribe((response: any) => {
-      this.dataService.posts = response.data;
-    });
+    this.router.navigate(['/'], { queryParams: { searchbar: this.title } });
   }
 
   inputChange() {
