@@ -34,9 +34,14 @@ export class NavbarComponent implements OnInit {
   }
 
   search() {
-    this.dataService.getPosts(this.title,null,null).subscribe((response: any) => {
-      this.dataService.posts = response.data;
-    });
+    const tree = this.router.createUrlTree(['/'], { queryParams: { searchbar: this.title } });
+    if (this.router.url !== tree.toString()) {
+      this.router.navigateByUrl(tree);
+    } else {
+      this.dataService.getPosts(this.title, null, null).subscribe((response: any) => {
+        this.dataService.posts = response.data;
+      });
+    }
   }
 
   inputChange() {

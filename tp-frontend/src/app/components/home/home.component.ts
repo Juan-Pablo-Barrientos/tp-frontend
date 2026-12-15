@@ -40,11 +40,11 @@ export class HomeComponent implements OnInit {
    })
 
     this.route.queryParams.subscribe(params => {
-      this.titleSearch = params["searchbar"]
+      this.titleSearch = params["searchbar"] ?? "";
+      this.dataService.getPosts(this.titleSearch, null, null).subscribe((response: RequestResponse<Post[]>) => {
+        this.dataService.posts = response.data;
+      });
     })
-    this.dataService.getPosts(this.titleSearch ??= "",null,null).subscribe((response: RequestResponse<Post[]>) => {
-      this.dataService.posts = response.data;
-    });
   }
 
   cleanFilter(){
