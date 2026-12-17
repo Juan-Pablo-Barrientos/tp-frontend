@@ -18,6 +18,13 @@
         </a>
       </div>
       <p>{{postDetails.body}}</p>
+      <div class="mt-3 small text-muted">
+        <span>Provincia: {{postDetails.province.name}}</span>
+        <span class="mx-2">·</span>
+        <span>Publicada: {{postDetails.postDate | date:'shortDate'}}</span>
+        <span class="mx-2">·</span>
+        <span>{{postDetails.clicks}} lecturas</span>
+      </div>
     </div>
     <div class="row">
       <div class="col">
@@ -30,6 +37,35 @@
         </button>
       </div>
       }
+    </div>
+  </div>
+</div>
+
+<div class="row my-3 px-3 py-4 shadow-lg rounded-3">
+  <h3>Opiniones ({{comments.length}}) @if (comments.length) { <small class="text-muted fs-6">· {{averageRating() | number:'1.1-1'}}/5</small> }</h3>
+  @if (!comments.length) {
+    <p class="text-muted">Todavía no hay opiniones. ¡Dejá la primera!</p>
+  }
+  @for (c of comments; track c.id) {
+    <div class="border-top py-2">
+      <strong>{{c.author}}</strong>
+      <span class="text-muted small"> · {{c.date | date:'short'}} · {{c.rating}}/5</span>
+      <p class="mb-1">{{c.text}}</p>
+      <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteComment(c.id)">Borrar</button>
+    </div>
+  }
+  <div class="mt-3">
+    <label class="form-label" for="commentText">Tu opinión</label>
+    <textarea id="commentText" class="form-control" rows="2" [(ngModel)]="newCommentText" placeholder="¿Qué te pareció la noticia?"></textarea>
+    <div class="d-flex gap-2 mt-2">
+      <select class="form-select w-auto" [(ngModel)]="newCommentRating" aria-label="Puntaje">
+        <option [ngValue]="1">1 - Mala</option>
+        <option [ngValue]="2">2 - Floja</option>
+        <option [ngValue]="3">3 - Ok</option>
+        <option [ngValue]="4">4 - Buena</option>
+        <option [ngValue]="5">5 - Excelente</option>
+      </select>
+      <button type="button" class="btn btn-primary" (click)="addComment()" [disabled]="!newCommentText.trim()">Publicar</button>
     </div>
   </div>
 </div>
