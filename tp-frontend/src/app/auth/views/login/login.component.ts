@@ -40,7 +40,7 @@ export class LoginComponent implements OnInit {
     .subscribe(success => {
       if (this.authService.isLoggedIn()) {
         this.toastr.success('Sesión iniciada.','¡Éxito! 🥳',{positionClass:'toast-bottom-right'})
-        this.router.navigate(['/home']);
+        this.router.navigate(['/']);
       }else{
         this.toastr.error('Usuario y/o contraseña incorrectos.', 'Error 🥺' ,{positionClass:'toast-bottom-right'})}
       });
