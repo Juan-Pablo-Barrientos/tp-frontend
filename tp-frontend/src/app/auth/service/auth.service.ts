@@ -5,12 +5,14 @@ import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { jwtDecode } from 'jwt-decode';
 
+export const JWT_TOKEN_KEY = 'JWT_TOKEN';
+
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  private readonly JWT_TOKEN = 'JWT_TOKEN';
+  private readonly JWT_TOKEN = JWT_TOKEN_KEY;
   private readonly REFRESH_TOKEN = 'REFRESH_TOKEN';
   private loggedUserName!: string | null;
   private loggedUserRole!: number | null;
@@ -30,12 +32,14 @@ export class AuthService {
   }
 
   restoreLoggedUser() {
-    if (this.getDecodedAccessToken(this.getJwtToken()!).id_user) {
-      this.loggedUserId = this.getDecodedAccessToken(this.getJwtToken()!).id_user
+    const token = this.getJwtToken();
+    const decoded = token ? this.getDecodedAccessToken(token) : null;
+    if (decoded?.id_user && !this.tokenExpired(decoded)) {
+      this.loggedUserId = decoded.id_user
       this.http.get<Response>(`${environment.apiUrl}users/` + this.loggedUserId).subscribe((response: any) => {
         this.loggedUser = response.data;
       })
-    } else {
+    } else if (token) {
       this.logout();
     }
   }
@@ -47,6 +51,10 @@ export class AuthService {
     } catch (Error) {
       return null;
     }
+  }
+
+  private tokenExpired(decoded: any): boolean {
+    return !decoded || (decoded.exp != null && decoded.exp * 1000 <= Date.now());
   }
 
   getUserRole(): string {
@@ -68,7 +76,8 @@ export class AuthService {
   }
 
   isLoggedIn() {
-    return !!this.getJwtToken();
+    const token = this.getJwtToken();
+    return !!token && !this.tokenExpired(this.getDecodedAccessToken(token));
   }
 
   isLoggedInAdmin(): boolean {

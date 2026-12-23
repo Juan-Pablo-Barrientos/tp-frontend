@@ -2,9 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { Subject } from 'rxjs';
-import { map, subscribeOn } from 'rxjs/operators';
-import { ResponseExists } from 'src/app/models/Responses/responseExists';
 import { User } from 'src/app/models/user';
 import { DataService } from 'src/app/shared/services/data.service';
 
@@ -58,6 +55,12 @@ export class RegisterComponent implements OnInit {
     }else{
       this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
     }
+  }, (error:any) => {
+    if (error?.status === 409 || error?.error?.msg === 'User already exist'){
+      this.toastr.error('El usuario ya existe', '🥺',{positionClass:'toast-bottom-right'});
+    }else{
+      this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
+    }
   })};
   }
 
@@ -71,48 +74,8 @@ export class RegisterComponent implements OnInit {
     return pass === confirmPass ? null : { 'notSame': true }
   }
 
-  validateUser(control: AbstractControl) {
-    return this.dataService.userExists(control.value).pipe(
-        map((res:any) => {;
-            return res.exist ? { 'usernameExists': true }:null ;
-        })
-    );
-  }
-
-  onUsernameBlur(event:any){
-    let user = new User();
-    user.username = event.target.value;
-    const usernameField = this.signUpForm.controls['usernameControl'];
-    this.dataService.userExists(user).subscribe((res:any) => {
-            if(res.exist) {
-              usernameField.setErrors({'usernameExist': true});
-              usernameField.markAsDirty();
-          } else {
-            usernameField.clearValidators();
-            usernameField.markAsPristine();
-          }
-        }
-    );
-  }
-
   getFormControl() {
     return this.signUpForm;
-  }
-
-  onEmailBlur(event:any){
-    let user = new User();
-    user.email = event.target.value;
-    const emailField = this.signUpForm.controls['emailControl'];
-    this.dataService.emailExists(user).subscribe((res:ResponseExists<User>) => {
-            if(res.exist) {
-              emailField.setErrors({'emailExist': true});
-              emailField.markAsDirty();
-          } else {
-            emailField.clearValidators();
-            emailField.markAsPristine();
-          }
-        }
-    );
   }
 
   getUserNameControl() {
