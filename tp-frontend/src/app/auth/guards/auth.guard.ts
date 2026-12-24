@@ -27,6 +27,6 @@ export class AuthGuard {
       this.toastr.error('No tiene permiso para acceder a esta seccion.', 'Error 🥺', { positionClass: 'toast-bottom-right' });
     }
 
-    return this.router.parseUrl('/home');
+    return this.router.parseUrl('');
   }
 }
