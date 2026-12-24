@@ -1,5 +1,11 @@
 # TP Frontend 2022
 
+Miembros:
+* Barrientos, Juan Pablo: Leg 45838
+* Marti, Sebastian: Leg 45852
+* Zonta, Sebastian: Leg 45712
+* Cervillera, Tomas: Leg 45799
+
 ## 1 - Enunciado
 ### 1.1 - Desarrollo
 Crear un nuevo frontend para un sitio que brinde una api pública, utilizando:
