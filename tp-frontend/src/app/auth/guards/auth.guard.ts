@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanMatch, Route, Router, RouterStateSnapshot, UrlSegment, UrlTree } from '@angular/router';
+import { Router, UrlTree } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../service/auth.service';
 
@@ -10,11 +10,11 @@ export class AuthGuard {
 
   constructor(private authService: AuthService, private router: Router, private toastr: ToastrService) { }
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree {
+  canActivate(): boolean | UrlTree {
     return this.checkAdminAccess(true);
   }
 
-  canMatch(route: Route, segments: UrlSegment[]): boolean | UrlTree {
+  canMatch(): boolean | UrlTree {
     return this.checkAdminAccess(false);
   }
 

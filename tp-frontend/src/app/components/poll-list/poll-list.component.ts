@@ -22,12 +22,12 @@ export class PollListComponent implements OnInit {
   faPencil = faPencil;
   faEye = faEye;
   closeResult = '';
-  polls:Poll[]=new Array()
-  categories:Category[] = new Array();
+  polls:Poll[]=[]
+  categories:Category[] = [];
   editPollForm: any;
   createPollForm:any
-  minDate:string="";
-  maxDate:string="";
+  minDate="";
+  maxDate="";
   now = new Date();
 
   constructor(private modalService: NgbModal, private dataService: DataService, private router:Router, private toastr:ToastrService) {
@@ -51,18 +51,18 @@ export class PollListComponent implements OnInit {
  }
 
  onSubmit(){
-  let poll = new Poll();
+  const poll = new Poll();
   poll.description = this.createPollForm.controls.descriptionControl.value;
   poll.pollDate = this.createPollForm.controls.dateControl.value;
   poll.categoryId = this.createPollForm.controls.categoryControl.value;
-  poll.poll_values= new Array()
+  poll.poll_values= []
   poll.poll_values.push({description:this.createPollForm.controls.option1Control.value})
   poll.poll_values.push({description:this.createPollForm.controls.option2Control.value})
-  this.createPollForm.controls.option3Control.value ? poll.poll_values.push({description:this.createPollForm.controls.option3Control.value}): null
-  this.createPollForm.controls.option4Control.value ? poll.poll_values.push({description:this.createPollForm.controls.option4Control.value}): null
-  this.createPollForm.controls.option5Control.value ? poll.poll_values.push({description:this.createPollForm.controls.option5Control.value}): null
+  if (this.createPollForm.controls.option3Control.value) poll.poll_values.push({description:this.createPollForm.controls.option3Control.value})
+  if (this.createPollForm.controls.option4Control.value) poll.poll_values.push({description:this.createPollForm.controls.option4Control.value})
+  if (this.createPollForm.controls.option5Control.value) poll.poll_values.push({description:this.createPollForm.controls.option5Control.value})
    this.dataService.addPoll(poll).subscribe({
-     next : (res:any)=>{
+     next : ()=>{
        this.toastr.success('Se ha creado la encuesta', 'Éxito',{positionClass:'toast-bottom-right'})
        this.modalService.dismissAll();
        this.refreshPollList();
@@ -88,7 +88,7 @@ export class PollListComponent implements OnInit {
     option4Control: new FormControl('',[Validators.maxLength(15)]),
     option5Control: new FormControl('',[Validators.maxLength(15)]),
    });
-   this.modalService.open(content, {ariaLabelledBy: 'modalCreate'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalCreate'})
  }
 
  resetCreate() {
@@ -97,12 +97,12 @@ export class PollListComponent implements OnInit {
  }
 
  onSubmitEdit() {
-   let poll = new Poll();
+   const poll = new Poll();
    poll.id = this.editPollForm.controls.idControl.value;
    poll.description = this.editPollForm.controls.descriptionEditControl.value;
    poll.pollDate = this.editPollForm.controls.dateEditControl.value;
    poll.categoryId = this.editPollForm.controls.categoryEditControl.value;
-   poll.poll_values= new Array()
+   poll.poll_values= []
    poll.poll_values.push({
     description:this.editPollForm.controls.option1EditControl.value,
     id:this.editPollForm.controls.option1EditId.value
@@ -142,7 +142,7 @@ export class PollListComponent implements OnInit {
  }
 
 openShow(content: any) {
-   this.modalService.open(content, {ariaLabelledBy: 'modalShow'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalShow'})
  }
 
 openEdit(content: any, idPoll:number) {
@@ -163,11 +163,11 @@ openEdit(content: any, idPoll:number) {
      option4EditId: new FormControl(poll.poll_values[3] ? poll.poll_values[3].id : ''),
      option5EditId: new FormControl(poll.poll_values[4] ? poll.poll_values[4].id : ''),
    })
-   this.modalService.open(content, {ariaLabelledBy: 'modalEdit'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalEdit'})
  }
 
 openDelete(content: any) {
-   this.modalService.open(content, {ariaLabelledBy: 'modalDelete'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalDelete'})
  }
 
 deletePoll(idPoll:number){
@@ -191,11 +191,11 @@ deletePoll(idPoll:number){
  }
 
  searchPoll() {
-   let searchPoll:any, filter:any, table:any, tr:any, td, i, txtValue;
-   searchPoll = document.getElementById("searchPoll");
-   filter = searchPoll.value.toUpperCase();
-   table = document.getElementById("pollList");
-   tr = table.getElementsByTagName("tr");
+   const searchPoll:any = document.getElementById("searchPoll");
+   const filter:any = searchPoll.value.toUpperCase();
+   const table:any = document.getElementById("pollList");
+   const tr:any = table.getElementsByTagName("tr");
+   let td, i, txtValue;
    for (i = 0; i < tr.length; i++) {
      td = tr[i].getElementsByTagName("td")[0];
      if (td) {

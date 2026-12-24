@@ -1,4 +1,4 @@
-import { Component, OnInit, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { AuthService } from './auth/service/auth.service';
 import { DataService } from './shared/services/data.service';
@@ -24,7 +24,9 @@ export class AppComponent implements OnInit {
     this.dataService.reloadMostClickedPosts();
     this.dataService.reloadtodayPoll();
     this.dataService.reloadTodayWeather();
-    this.authService.loggedUser === undefined ? this.authService.restoreLoggedUser() : null;
+    if (this.authService.loggedUser === undefined) {
+      this.authService.restoreLoggedUser();
+    }
   }
 
   refreshMostClicked() {

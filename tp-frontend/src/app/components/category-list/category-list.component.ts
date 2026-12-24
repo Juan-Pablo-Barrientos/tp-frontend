@@ -21,7 +21,7 @@ export class CategoryListComponent implements OnInit {
   faPencil = faPencil;
   faEye = faEye;
   closeResult = '';
-  categories:Category[] = new Array();
+  categories:Category[] = [];
   editCategoryForm: any;
   createCategoryForm:any
 
@@ -41,7 +41,7 @@ export class CategoryListComponent implements OnInit {
  }
 
  onSubmit(){
-  let category = new Category();
+  const category = new Category();
   category.name = this.createCategoryForm.controls.nameControl.value;
    this.dataService.addCategory(category).subscribe({
      next : (res:any)=>{
@@ -62,7 +62,7 @@ export class CategoryListComponent implements OnInit {
 
  openCreate(content: any) {
    this.resetCreate();
-   this.modalService.open(content, {ariaLabelledBy: 'modalCreate'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalCreate'});
  }
 
  resetCreate() {
@@ -70,7 +70,7 @@ export class CategoryListComponent implements OnInit {
  }
 
  onSubmitEdit() {
-   let category = new Category();
+   const category = new Category();
    category.id = this.editCategoryForm.controls.idControl.value;
    category.name = this.editCategoryForm.controls.nameControl.value;
    this.dataService.editCategory(category,this.editCategoryForm.controls.idControl.value).subscribe({
@@ -91,7 +91,7 @@ export class CategoryListComponent implements OnInit {
  }
 
 openShow(content: any) {
-   this.modalService.open(content, {ariaLabelledBy: 'modalShow'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalShow'});
  }
 
 openEdit(content: any, idCategory:number) {
@@ -100,11 +100,11 @@ openEdit(content: any, idCategory:number) {
      idControl:new FormControl({value:category.id,disabled:true},[Validators.required,Validators.maxLength(50)]),
      nameControl:new FormControl(category.name,{validators: [Validators.required,Validators.maxLength(50)]}),
    })
-   this.modalService.open(content, {ariaLabelledBy: 'modalEdit'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalEdit'});
  }
 
 openDelete(content: any) {
-   this.modalService.open(content, {ariaLabelledBy: 'modalDelete'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalDelete'});
  }
 
 deleteCategory(idCategory:number){
@@ -128,11 +128,11 @@ deleteCategory(idCategory:number){
  }
 
  searchCategory() {
-   let searchCategory:any, filter:any, table:any, tr:any, td, i, txtValue;
-   searchCategory = document.getElementById("searchCategory");
-   filter = searchCategory.value.toUpperCase();
-   table = document.getElementById("categoryList");
-   tr = table.getElementsByTagName("tr");
+   let td, i, txtValue;
+   const searchCategory:any = document.getElementById("searchCategory");
+   const filter:any = searchCategory.value.toUpperCase();
+   const table:any = document.getElementById("categoryList");
+   const tr:any = table.getElementsByTagName("tr");
    for (i = 0; i < tr.length; i++) {
      td = tr[i].getElementsByTagName("td")[0];
      if (td) {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Post } from 'src/app/models/post';
 import { RouterLink } from '@angular/router';
 
@@ -10,12 +10,6 @@ import { RouterLink } from '@angular/router';
     styleUrls: ['./card.component.scss'],
     imports: [RouterLink]
 })
-export class CardComponent implements OnInit {
+export class CardComponent {
   @Input() post: Post = new Post();
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
 }

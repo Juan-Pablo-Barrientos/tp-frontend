@@ -23,7 +23,7 @@ import { CardComponent } from '../card/card.component';
 export class UserComponent implements OnInit {
   faPencil=faPencil
   user: User = new User();
-  idUser: number = 0;
+  idUser = 0;
   posts:Post[] = []
   passwordChangeForm:any
   constructor(private http: HttpClient,
@@ -49,18 +49,18 @@ export class UserComponent implements OnInit {
       newPasswordControl:new FormControl('',[Validators.required,Validators.maxLength(50)]),
       newConfirmPasswordControl:new FormControl('',[Validators.required,Validators.maxLength(50)]),
     },{validators: [this.checkPasswords]})
-    this.modalService.open(content, {ariaLabelledBy: 'changePasswordModal'}).result
+    this.modalService.open(content, {ariaLabelledBy: 'changePasswordModal'})
   }
 
   onSubmitPassword(){
-    let request = {
+    const request = {
       oldPassword : this.passwordChangeForm.controls.oldPasswordControl.value,
       newPassword : this.passwordChangeForm.controls.newPasswordControl.value,
       userId: this.authService.getDecodedAccessToken(this.authService.getJwtToken()!).id_user
     }
     this.passwordChangeForm.reset()
     this.dataService.editUserPassword(request).subscribe({
-      next : (res:any)=>{
+      next : ()=>{
       this.toastr.success('Se ha cambiado la contraseña', 'Éxito',{positionClass:'toast-bottom-right'})
     },
       error: (error: HttpErrorResponse) => {
@@ -71,8 +71,8 @@ export class UserComponent implements OnInit {
   }
 
   checkPasswords: ValidatorFn = (group: AbstractControl):  ValidationErrors | null => {
-    let pass = group.get('newPasswordControl')?.value;
-    let confirmPass = group.get('newConfirmPasswordControl')?.value
+    const pass = group.get('newPasswordControl')?.value;
+    const confirmPass = group.get('newConfirmPasswordControl')?.value
     return pass === confirmPass ? null : { 'notSame': true }
   }
 

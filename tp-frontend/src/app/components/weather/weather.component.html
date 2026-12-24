@@ -4,7 +4,7 @@
     <div class="col-md-auto d-flex justify-content-center">
       <p class="h5">{{weatherData?.location.name}} ahora</p>
       <div class="square ">
-        <img class="img" [src]="weatherData?.current.condition.icon"/>
+        <img class="img" [src]="weatherData?.current.condition.icon" [alt]="weatherData?.current.condition.text"/>
       </div>
     </div>
     <div class="col">
@@ -20,7 +20,7 @@
       <div class="text-center h5 border-bottom"> Mañana </div>
       <div class="d-flex justify-content-evenly align-items-center">
         <div class="small-square ">
-          <img class="img" [src]="weatherData?.forecast.forecastday[0].hour[5].condition.icon"/>
+          <img class="img" [src]="weatherData?.forecast.forecastday[0].hour[5].condition.icon" [alt]="weatherData?.forecast.forecastday[0].hour[5].condition.text"/>
         </div>
         <div class="text-center h5"> {{weatherData?.forecast.forecastday[0].hour[5].temp_c}} °C</div>
       </div>
@@ -29,7 +29,7 @@
       <div class="text-center h5 border-bottom"> Mediodia </div>
       <div class="d-flex justify-content-evenly align-items-center">
         <div class="small-square ">
-          <img class="img" [src]="weatherData?.forecast.forecastday[0].hour[11].condition.icon"/>
+          <img class="img" [src]="weatherData?.forecast.forecastday[0].hour[11].condition.icon" [alt]="weatherData?.forecast.forecastday[0].hour[11].condition.text"/>
         </div>
         <div class="text-center h5"> {{weatherData?.forecast.forecastday[0].hour[11].temp_c}} °C</div>
       </div>
@@ -38,7 +38,7 @@
       <div class="text-center h5 border-bottom"> Tarde </div>
       <div class="d-flex justify-content-evenly align-items-center">
         <div class="small-square ">
-          <img class="img" [src]="weatherData?.forecast.forecastday[0].hour[17].condition.icon"/>
+          <img class="img" [src]="weatherData?.forecast.forecastday[0].hour[17].condition.icon" [alt]="weatherData?.forecast.forecastday[0].hour[17].condition.text"/>
         </div>
         <div class="text-center h5"> {{weatherData?.forecast.forecastday[0].hour[17].temp_c}} °C</div>
       </div>
@@ -47,7 +47,7 @@
       <div class="text-center h5 border-bottom"> Noche </div>
       <div class="d-flex justify-content-evenly align-items-center">
         <div class="small-square ">
-          <img class="img" [src]="weatherData?.forecast.forecastday[0].hour[20].condition.icon"/>
+          <img class="img" [src]="weatherData?.forecast.forecastday[0].hour[20].condition.icon" [alt]="weatherData?.forecast.forecastday[0].hour[20].condition.text"/>
         </div>
         <div class="text-center h5"> {{weatherData?.forecast.forecastday[0].hour[20].temp_c}} °C</div>
       </div>
@@ -57,7 +57,7 @@
     <div class="row">
       <div class="col border-bottom p-2 d-flex justify-content-evenly align-items-center">
         <div class="small-square ">
-          <img class="img" [src]="dayWeather?.day.condition.icon"/>
+          <img class="img" [src]="dayWeather?.day.condition.icon" [alt]="dayWeather?.day.condition.text"/>
         </div>
         <div class="text-center h4"> {{dayWeather?.date|slice:8:10}}/{{dayWeather.date|slice:5:7}}</div>
         <div class="text-center h6">Humedad {{dayWeather?.day.avghumidity}}  %</div>

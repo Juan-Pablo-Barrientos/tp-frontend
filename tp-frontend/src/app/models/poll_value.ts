@@ -10,8 +10,8 @@ interface IPollValue extends IBaseClass {
 }
 
 export class PollValue extends BaseClass implements IPollValue {
-    description: string = "";
+    description = "";
     Poll: Poll = new Poll();
-    UserVotes: UserVotes[] = new Array();
-    votesByUsers:number=0;
+    UserVotes: UserVotes[] = [];
+    votesByUsers=0;
 }

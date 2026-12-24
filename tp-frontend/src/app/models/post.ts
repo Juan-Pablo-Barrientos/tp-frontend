@@ -20,16 +20,16 @@ interface IPost extends IBaseClass {
 }
 
 export class Post extends BaseClass implements IPost {
-    title: string = "";
-    body: string = "";
-    requiresSubscription: boolean = false;
-    path_img: string = "";
-    clicks: number = 0;
+    title = "";
+    body = "";
+    requiresSubscription = false;
+    path_img = "";
+    clicks = 0;
     postDate: Date = new Date();
     destroyTime: Date = new Date();
-    categoryId: number = 0;
-    provinceId: number = 0;
-    userId: number = 0;
+    categoryId = 0;
+    provinceId = 0;
+    userId = 0;
     province: Province = new Province();
     category: Category = new Category();
     user: User = new User();

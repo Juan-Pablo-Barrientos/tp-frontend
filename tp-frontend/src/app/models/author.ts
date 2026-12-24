@@ -7,5 +7,5 @@ interface IAuthor extends IUser, IBaseClass {
 }
 
 export class Author extends User implements IAuthor {
-    Posts: Post[] = new Array();
+    Posts: Post[] = [];
 }

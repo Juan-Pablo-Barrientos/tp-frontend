@@ -24,9 +24,9 @@ export class AuthService {
   login(user: { username: string, password: string }): Observable<boolean> {
     return this.http.post<any>(`${environment.apiUrl}users/login`, user)
       .pipe(tap((data) => { this.loggedUser = data.data; }),
-        tap((data) => !!data.data.jwt ? this.doLoginUser(user.username, data.data.jwt) : throwError(() => new Error('test'))),
+        tap((data) => data.data.jwt ? this.doLoginUser(user.username, data.data.jwt) : throwError(() => new Error('test'))),
         map(() => true),
-        catchError(error => {
+        catchError(() => {
           return of(false);
         }));
   }
@@ -48,7 +48,7 @@ export class AuthService {
   getDecodedAccessToken(token: string): any {
     try {
       return jwtDecode(token);
-    } catch (Error) {
+    } catch {
       return null;
     }
   }
@@ -59,13 +59,13 @@ export class AuthService {
 
   getUserRole(): string {
     let role
-    (this.getJwtToken()) ? role = this.getDecodedAccessToken(this.getJwtToken()!).role : role = null
+    if (this.getJwtToken()) { role = this.getDecodedAccessToken(this.getJwtToken()!).role } else { role = null }
     return role
   }
 
   getUserId(): string {
     let id_user
-    (this.getJwtToken()) ? id_user = this.getDecodedAccessToken(this.getJwtToken()!).id_user : id_user = null
+    if (this.getJwtToken()) { id_user = this.getDecodedAccessToken(this.getJwtToken()!).id_user } else { id_user = null }
     return id_user
   }
 

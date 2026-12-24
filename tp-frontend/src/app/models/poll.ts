@@ -2,7 +2,6 @@ import { BaseClass, IBaseClass } from "./baseClass";
 import { Category } from "./category";
 import { Province } from "./province";
 import { UserVotes } from "./user_votes";
-import {PollValue} from "./poll_value"
 
 interface IPoll extends IBaseClass {
     description: string;
@@ -18,14 +17,14 @@ interface IPoll extends IBaseClass {
 }
 
 export class Poll extends BaseClass implements IPoll {
-    description: string = "";
-    categoryId:string="";
-    polls: Poll[] = new Array();
+    description = "";
+    categoryId="";
+    polls: Poll[] = [];
     category: Category = new Category();
     province: Province = new Province();
-    userVotes: UserVotes[] = new Array();
-    pollDate:string="";
-    pollValueArray:any[]=new Array();
-    poll_values:any[]= new Array();
-    totalVotes:number=0;
+    userVotes: UserVotes[] = [];
+    pollDate="";
+    pollValueArray:any[]=[];
+    poll_values:any[]= [];
+    totalVotes=0;
 }

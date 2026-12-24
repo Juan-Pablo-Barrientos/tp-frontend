@@ -10,8 +10,8 @@ interface IProvince extends IBaseClass {
 }
 
 export class Province extends BaseClass implements IProvince {
-    name: string = "";
+    name = "";
     destroyTime: Date = new Date();
-    Cities: City[] = new Array();
-    Polls: Poll[] = new Array();
+    Cities: City[] = [];
+    Polls: Poll[] = [];
 }

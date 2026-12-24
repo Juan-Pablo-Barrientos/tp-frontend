@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -41,7 +40,7 @@ export class PostDetailsComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.routeSubscription = this.route.params.subscribe((param: any) => {
+    this.routeSubscription = this.route.params.subscribe(() => {
       this.idPost = this.route.snapshot.paramMap.get("id")!;
       this.dataService.getPostsByIdWithAuthor(parseInt(this.idPost)).subscribe((response: RequestResponse<Post>) => {
         this.postDetails = response.data;
@@ -62,7 +61,7 @@ export class PostDetailsComponent implements OnInit {
   }
 
 openDelete(content: any) {
-  this.modalService.open(content, {ariaLabelledBy: 'modalDelete'}).result
+  this.modalService.open(content, {ariaLabelledBy: 'modalDelete'})
 }
 
   averageRating(): number {

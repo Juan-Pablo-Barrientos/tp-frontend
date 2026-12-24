@@ -3,5 +3,5 @@ export interface IBaseClass {
 }
 
 export class BaseClass implements IBaseClass {
-    id: number = 0;
+    id = 0;
 }

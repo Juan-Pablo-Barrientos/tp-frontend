@@ -8,7 +8,7 @@ export interface IUser extends IBaseClass {
     password : string,
     role: string,
     phoneNumber: number,
-    subscribed: Boolean,
+    subscribed: boolean,
     bio: string,
     email: string,
     jwt: string,
@@ -17,16 +17,16 @@ export interface IUser extends IBaseClass {
 }
 
 export class User extends BaseClass implements IUser {
-    name: string = "";
-    surname: string = "";
-    username : string = "";
-    password : string = "";
-    role: string = "";
-    phoneNumber: number = 0;
-    subscribed: Boolean = false;
-    bio: string = "";
-    email: string = "";
-    jwt: string = "";
-    path_img:string="";
-    UserVotes: UserVotes[] = new Array();
+    name = "";
+    surname = "";
+    username  = "";
+    password  = "";
+    role = "";
+    phoneNumber = 0;
+    subscribed = false;
+    bio = "";
+    email = "";
+    jwt = "";
+    path_img="";
+    UserVotes: UserVotes[] = [];
 }

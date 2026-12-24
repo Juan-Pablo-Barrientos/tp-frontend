@@ -22,13 +22,13 @@
                 <p class="text-muted mb-1">{{user.email}}</p>
                 <div class="d-flex">
                   <div class="">
-                    @if (user.role=='Admin') {
+                    @if (user.role==='Admin') {
                       <p class="fw-bold mb-1">Rol: Admin</p>
                     }
-                    @if (user.role=='Client') {
+                    @if (user.role==='Client') {
                       <p class="fw-bold mb-1">Rol: Cliente</p>
                     }
-                    @if (user.role=='Author') {
+                    @if (user.role==='Author') {
                       <p class="fw-bold mb-1">Rol: Autor</p>
                     }
                   </div>
@@ -69,7 +69,7 @@
               <div class="mb-3">
                 <label for="">Teléfono: {{user.phoneNumber}}</label>
               </div>
-              @if ((user.role)=='Author') {
+              @if ((user.role)==='Author') {
                 <div class="mb-3">
                   <label for="">Bio:  {{user.bio}}</label>
                 </div>
@@ -86,13 +86,13 @@
                 }
               </div>
               <div class="mb-3">
-                @if ((user.role)=='Admin') {
+                @if ((user.role)==='Admin') {
                   <label for="">Rol:  Admin</label>
                 }
-                @if ((user.role)=='Author') {
+                @if ((user.role)==='Author') {
                   <label for="">Rol:  Autor</label>
                 }
-                @if ((user.role)=='Client') {
+                @if ((user.role)==='Client') {
                   <label for="">Rol:  Cliente</label>
                 }
               </div>
