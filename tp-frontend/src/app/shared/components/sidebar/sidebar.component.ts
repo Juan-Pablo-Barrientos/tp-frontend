@@ -1,13 +1,12 @@
-import { Component, Injectable, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { faHouse, faPencil } from '@fortawesome/free-solid-svg-icons';
 import { AuthService } from 'src/app/auth/service/auth.service';
 import { Poll } from 'src/app/models/poll';
 import { DataService } from '../../services/data.service';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { NgStyle, SlicePipe, DecimalPipe } from '@angular/common';
-@Injectable({ providedIn: 'root' })
 @Component({
     selector: 'app-sidebar',
     templateUrl: './sidebar.component.html',
@@ -39,7 +38,7 @@ export class SidebarComponent implements OnInit {
       if(response.data){
       this.todayPoll=response.data
       if (this.authService.loggedUser && this.pollRadioForm.controls.poll_values.value===''){
-        let request:any={
+        const request:any={
           userId: this.authService.loggedUser.id,
           pollId: response.data.id
         }
@@ -58,7 +57,7 @@ export class SidebarComponent implements OnInit {
   }
 
   votePoll(){
-    let voteRequest = {
+    const voteRequest = {
       pollId:this.todayPoll.id,
       pollValueId:this.pollRadioForm.controls.poll_values.value,
       userId:this.authService.loggedUser.id
@@ -66,7 +65,7 @@ export class SidebarComponent implements OnInit {
     this.dataService.votePoll(voteRequest).subscribe(()=>{
       this.dataService.getTodayPoll().subscribe((response)=>{
         this.todayPoll=response.data
-          let request:any={
+          const request:any={
           userId: this.authService.loggedUser.id,
           pollId: response.data.id
           }

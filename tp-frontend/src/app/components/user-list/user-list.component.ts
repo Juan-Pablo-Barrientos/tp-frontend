@@ -3,11 +3,10 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { faTrash, faPencil, faEye } from '@fortawesome/free-solid-svg-icons';
-import { NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { Author } from 'src/app/models/author';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
-import { User } from 'src/app/models/user';
 import { DataService } from 'src/app/shared/services/data.service';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
@@ -22,7 +21,7 @@ export class UserListComponent implements OnInit {
   faPencil = faPencil;
   faEye = faEye;
   closeResult = '';
-  users:Author[]= new Array();
+  users:Author[]= [];
   editUserForm: any;
   user:any;
 
@@ -48,8 +47,7 @@ export class UserListComponent implements OnInit {
   }
 
   onSubmit() {
-    let request:any
-    request= {
+    const request:any = {
       id : this.editUserForm.controls.idControl.value,
       username : this.editUserForm.controls.usernameControl.value,
       name : this.editUserForm.controls.nameControl.value,
@@ -78,7 +76,7 @@ export class UserListComponent implements OnInit {
   }
 
   openShow(content: any) {
-    this.modalService.open(content, {ariaLabelledBy: 'modalShow'}).result
+    this.modalService.open(content, {ariaLabelledBy: 'modalShow'});
   }
 
   openEdit(content: any, idUser:number) {
@@ -95,11 +93,11 @@ export class UserListComponent implements OnInit {
       role:new FormControl(this.user.role,[Validators.required])
     })
 
-    this.modalService.open(content, {ariaLabelledBy: 'modalEdit'}).result
+    this.modalService.open(content, {ariaLabelledBy: 'modalEdit'});
   }
 
   openDelete(content: any) {
-    this.modalService.open(content, {ariaLabelledBy: 'modalDelete'}).result
+    this.modalService.open(content, {ariaLabelledBy: 'modalDelete'});
   }
 
   deleteUser(idUser:number){
@@ -121,11 +119,11 @@ export class UserListComponent implements OnInit {
   }
 
   searchUser() {
-    let searchUser:any, filter:any, table:any, tr:any, td, i, txtValue;
-    searchUser = document.getElementById("searchUser");
-    filter = searchUser.value.toUpperCase();
-    table = document.getElementById("userList");
-    tr = table.getElementsByTagName("tr");
+    let td, i, txtValue;
+    const searchUser:any = document.getElementById("searchUser");
+    const filter:any = searchUser.value.toUpperCase();
+    const table:any = document.getElementById("userList");
+    const tr:any = table.getElementsByTagName("tr");
     for (i = 0; i < tr.length; i++) {
       td = tr[i].getElementsByTagName("td")[0];
       if (td) {

@@ -8,7 +8,7 @@ interface ICity extends IBaseClass {
 }
 
 export class City extends BaseClass implements ICity {
-    name: string = "";
-    provinceId: number = 0;
+    name = "";
+    provinceId = 0;
     Province: Province = new Province();
 }

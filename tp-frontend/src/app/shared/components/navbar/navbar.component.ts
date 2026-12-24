@@ -1,9 +1,9 @@
-import { Component, Input, OnInit, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { DataService } from 'src/app/shared/services/data.service';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from 'src/app/auth/service/auth.service';
 import { faBullhorn, faPencil, faCloudSun } from '@fortawesome/free-solid-svg-icons';
-import { Route, Router, RouterLinkActive, RouterLink } from '@angular/router';
+import { Router, RouterLinkActive, RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 @Component({
     selector: 'app-navbar',
@@ -12,7 +12,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
     imports: [FaIconComponent, RouterLinkActive, RouterLink, FormsModule]
 })
 export class NavbarComponent implements OnInit {
-  title: string = '';
+  title = '';
   mostClickedPosts: any[] = [];
   faPencil=faPencil
   faBullhorn=faBullhorn

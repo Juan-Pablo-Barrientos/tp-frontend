@@ -5,5 +5,5 @@ interface ISubscriptionPrice {
 
 export class SubscriptionPrice implements ISubscriptionPrice {
     effectiveDate: Date = new Date();
-    price: number = 0.0;
+    price = 0.0;
 }

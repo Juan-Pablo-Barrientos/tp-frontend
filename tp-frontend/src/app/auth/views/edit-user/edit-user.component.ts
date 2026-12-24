@@ -1,15 +1,10 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators, AbstractControl, ValidationErrors, ValidatorFn, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormControl, Validators, ValidationErrors, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { map } from 'rxjs';
-import { Post } from 'src/app/models/post';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
-import { ResponseExists } from 'src/app/models/Responses/responseExists';
 import { User } from 'src/app/models/user';
 import { DataService } from 'src/app/shared/services/data.service';
-import { AuthService } from '../../service/auth.service';
 
 @Component({
     selector: 'app-edit-user',

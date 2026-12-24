@@ -7,6 +7,6 @@ interface ICategory extends IBaseClass {
 }
 
 export class Category extends BaseClass implements ICategory {
-    name: string = "";
-    Polls: Poll[] = new Array();
+    name = "";
+    Polls: Poll[] = [];
 }

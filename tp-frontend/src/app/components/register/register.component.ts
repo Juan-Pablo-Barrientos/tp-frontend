@@ -34,7 +34,7 @@ export class RegisterComponent implements OnInit {
   }
 
   onSubmit() {
-    let user = new User();
+    const user = new User();
     user.name = this.signUpForm.controls.nameControl.value;
     user.surname = this.signUpForm.controls.surnameControl.value;
     user.username = this.signUpForm.controls.usernameControl.value;
@@ -69,8 +69,8 @@ export class RegisterComponent implements OnInit {
   }
 
   checkPasswords: ValidatorFn = (group: AbstractControl):  ValidationErrors | null => {
-    let pass = group.get('passwordControl')?.value;
-    let confirmPass = group.get('passwordConfirmControl')?.value
+    const pass = group.get('passwordControl')?.value;
+    const confirmPass = group.get('passwordConfirmControl')?.value
     return pass === confirmPass ? null : { 'notSame': true }
   }
 

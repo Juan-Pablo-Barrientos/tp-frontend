@@ -21,7 +21,7 @@ export class ProvinceListComponent implements OnInit {
   faPencil = faPencil;
   faEye = faEye;
   closeResult = '';
-  provinces: Province[] = new Array();
+  provinces: Province[] = [];
   editProvinceForm: any;
   createProvinceForm:any
 
@@ -43,7 +43,7 @@ export class ProvinceListComponent implements OnInit {
  }
 
  onSubmit(){
-   let request = {
+   const request = {
      name : this.createProvinceForm.controls.nameControl.value,
    }
    this.dataService.addProvince(request).subscribe({
@@ -65,7 +65,7 @@ export class ProvinceListComponent implements OnInit {
 
  openCreate(content: any) {
    this.resetCreate();
-   this.modalService.open(content, {ariaLabelledBy: 'modalCreate'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalCreate'});
  }
 
  resetCreate() {
@@ -73,7 +73,7 @@ export class ProvinceListComponent implements OnInit {
  }
 
  onSubmitEdit() {
-   let request = {
+   const request = {
      id : this.editProvinceForm.controls.idControl.value,
      name : this.editProvinceForm.controls.nameControl.value,
    }
@@ -95,7 +95,7 @@ export class ProvinceListComponent implements OnInit {
  }
 
 openShow(content: any) {
-   this.modalService.open(content, {ariaLabelledBy: 'modalShow'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalShow'});
  }
 
 openEdit(content: any, idProvince:number) {
@@ -104,11 +104,11 @@ openEdit(content: any, idProvince:number) {
      idControl:new FormControl({value:province.id,disabled:true},[Validators.required,Validators.maxLength(50)]),
      nameControl:new FormControl(province.name,{validators: [Validators.required,Validators.maxLength(50)]}),
    })
-   this.modalService.open(content, {ariaLabelledBy: 'modalEdit'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalEdit'});
  }
 
 openDelete(content: any) {
-   this.modalService.open(content, {ariaLabelledBy: 'modalDelete'}).result
+   this.modalService.open(content, {ariaLabelledBy: 'modalDelete'});
  }
 
 deleteProvince(idProvince: number){
@@ -132,11 +132,11 @@ deleteProvince(idProvince: number){
  }
 
  searchProvince() {
-   let searchProvince:any, filter:any, table:any, tr:any, td, i, txtValue;
-   searchProvince = document.getElementById("searchProvince");
-   filter = searchProvince.value.toUpperCase();
-   table = document.getElementById("provinceList");
-   tr = table.getElementsByTagName("tr");
+   let td, i, txtValue;
+   const searchProvince:any = document.getElementById("searchProvince");
+   const filter:any = searchProvince.value.toUpperCase();
+   const table:any = document.getElementById("provinceList");
+   const tr:any = table.getElementsByTagName("tr");
    for (i = 0; i < tr.length; i++) {
      td = tr[i].getElementsByTagName("td")[0];
      if (td) {

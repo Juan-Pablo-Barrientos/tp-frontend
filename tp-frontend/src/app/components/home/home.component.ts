@@ -15,7 +15,7 @@ import { CardComponent } from '../card/card.component';
     imports: [NgbAccordionDirective, NgbAccordionItem, NgbAccordionHeader, NgbAccordionToggle, NgbAccordionButton, NgbCollapse, NgbAccordionCollapse, NgbAccordionBody, FormsModule, ReactiveFormsModule, CardComponent]
 })
 export class HomeComponent implements OnInit {
-  posts: Post[] = new Array();
+  posts: Post[] = [];
   id_category: any;
   filterForm: any;
   id_province: any;

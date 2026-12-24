@@ -14,6 +14,6 @@ export class UserVotes implements IUserVotes {
     User: User = new User();
     Poll: Poll = new Poll();
     PollValue: PollValue = new PollValue();
-    pollValueId:number=0
+    pollValueId=0
 
 }

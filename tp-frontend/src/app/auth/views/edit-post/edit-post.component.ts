@@ -18,7 +18,7 @@ export class EditPostComponent implements OnInit {
   editPostForm: any;
   categories: any;
   provinces: any;
-  idPost:string="";
+  idPost="";
   post: Post = new Post;
 
   constructor(private dataService:DataService, private authService:AuthService, private toastr:ToastrService, private router:Router, private route:ActivatedRoute) { }
@@ -91,7 +91,7 @@ export class EditPostComponent implements OnInit {
     formData.append('provinceId',this.editPostForm.controls['provinceControl'].value );
 
     this.dataService.editPost(formData, this.post.id).subscribe({
-      next : (res:any)=>{
+      next : ()=>{
         this.toastr.success('Se ha editado la noticia', 'Éxito',{positionClass:'toast-bottom-right'});
         this.router.navigate(['/PostAuthor', this.post.id])
       },

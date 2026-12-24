@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
         password: this.loginForm.controls.passwordControl.value
       }
     )
-    .subscribe(success => {
+    .subscribe(() => {
       if (this.authService.isLoggedIn()) {
         this.toastr.success('Sesión iniciada.','¡Éxito! 🥳',{positionClass:'toast-bottom-right'})
         this.router.navigate(['/']);
