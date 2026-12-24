@@ -1,6 +1,12 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 import { RedactPostComponent } from './redact-post.component';
+
+const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
 
 describe('RedactPostComponent', () => {
   let component: RedactPostComponent;
@@ -8,7 +14,8 @@ describe('RedactPostComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [RedactPostComponent]
+    imports: [RedactPostComponent],
+    providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: ToastrService, useValue: toastrMock }]
 })
     .compileComponents();
 

@@ -48,7 +48,7 @@ describe('AuthService restoreLoggedUser', () => {
     authService.restoreLoggedUser();
     expect(localStorage.getItem(JWT_TOKEN_KEY)).toBeNull();
     expect(http.get).not.toHaveBeenCalled();
-    expect(router.navigate).toHaveBeenCalledWith(['/home']);
+    expect(router.navigate).toHaveBeenCalledWith(['/']);
   });
 
   it('con token valido pide el usuario y setea loggedUser', () => {

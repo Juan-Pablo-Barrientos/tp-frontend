@@ -1,6 +1,12 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 import { UserListComponent } from './user-list.component';
+
+const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
 
 describe('UserListComponent', () => {
   let component: UserListComponent;
@@ -8,7 +14,8 @@ describe('UserListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [UserListComponent]
+    imports: [UserListComponent],
+    providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: ToastrService, useValue: toastrMock }]
 })
     .compileComponents();
 
