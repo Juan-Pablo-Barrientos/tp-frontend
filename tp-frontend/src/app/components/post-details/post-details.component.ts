@@ -54,7 +54,7 @@ export class PostDetailsComponent implements OnInit {
     this.dataService.deletePost(idPost).subscribe(async (res:ResponseWithMessage<Post>) => {
       if (!res.error){
         this.toastr.success('La noticia fue borrada', 'Éxito',{positionClass:'toast-bottom-right'});
-        this.router.navigate(['/home']);
+        this.router.navigate(['/']);
       }else{
         this.toastr.error('La noticia fue borrada', '🥺',{positionClass:'toast-bottom-right'});
       }
