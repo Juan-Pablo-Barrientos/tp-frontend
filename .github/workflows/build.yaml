@@ -1,4 +1,4 @@
-name: CI
+name: build
 
 on:
   pull_request:
@@ -23,6 +23,7 @@ jobs:
           cache: npm
           cache-dependency-path: tp-frontend/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
       - name: Set CHROME_BIN from puppeteer
         run: echo "CHROME_BIN=$(node -p "require('puppeteer').executablePath()")" >> "$GITHUB_ENV"
