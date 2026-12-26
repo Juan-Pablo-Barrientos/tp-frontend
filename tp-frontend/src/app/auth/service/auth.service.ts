@@ -4,31 +4,12 @@ import { Router } from '@angular/router';
 import { catchError, map, Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { jwtDecode } from 'jwt-decode';
+import { JwtPayload } from '../models/jwtPayload';
+import { LoggedUser } from '../../models/loggedUser';
+import { LoginResponse } from '../../models/Responses/loginResponse';
+import { UserResponse } from '../../models/Responses/userResponse';
 
 export const JWT_TOKEN_KEY = 'JWT_TOKEN';
-
-export interface JwtPayload {
-  id_user?: number;
-  role?: string;
-  exp?: number;
-}
-
-export interface LoggedUser {
-  id: number;
-  username: string;
-  role?: string;
-  rol?: number;
-  jwt?: string;
-  [key: string]: unknown;
-}
-
-interface LoginResponse {
-  data: LoggedUser;
-}
-
-interface UserResponse {
-  data: LoggedUser;
-}
 
 @Injectable({
   providedIn: 'root'
