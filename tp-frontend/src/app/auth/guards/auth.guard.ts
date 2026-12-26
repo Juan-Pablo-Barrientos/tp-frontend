@@ -19,7 +19,7 @@ export class AuthGuard {
   }
 
   private checkAdminAccess(showToast: boolean): boolean | UrlTree {
-    if (this.authService.getUserRole() === 'Admin') {
+    if (this.authService.isLoggedIn() && this.authService.getUserRole() === 'Admin') {
       return true;
     }
 

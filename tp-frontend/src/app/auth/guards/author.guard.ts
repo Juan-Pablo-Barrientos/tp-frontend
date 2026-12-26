@@ -19,7 +19,7 @@ export class AuthorGuard {
   }
 
   private checkAuthorAccess(showToast: boolean): boolean | UrlTree {
-    if (this.authService.getUserRole() === 'Author' || this.authService.getUserRole() === 'Admin') {
+    if (this.authService.isLoggedIn() && (this.authService.getUserRole() === 'Author' || this.authService.getUserRole() === 'Admin')) {
       return true;
     }
 

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import { catchError, map, Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { jwtDecode } from 'jwt-decode';
 
@@ -23,8 +23,11 @@ export class AuthService {
 
   login(user: { username: string, password: string }): Observable<boolean> {
     return this.http.post<any>(`${environment.apiUrl}users/login`, user)
-      .pipe(tap((data) => { this.loggedUser = data.data; }),
-        tap((data) => data.data.jwt ? this.doLoginUser(user.username, data.data.jwt) : throwError(() => new Error('test'))),
+      .pipe(tap((data) => {
+        if (!data?.data?.jwt) { throw new Error('Login response without jwt'); }
+        this.loggedUser = data.data;
+        this.doLoginUser(user.username, data.data.jwt);
+      }),
         map(() => true),
         catchError(() => {
           return of(false);
@@ -36,8 +39,13 @@ export class AuthService {
     const decoded = token ? this.getDecodedAccessToken(token) : null;
     if (decoded?.id_user && !this.tokenExpired(decoded)) {
       this.loggedUserId = decoded.id_user
-      this.http.get<Response>(`${environment.apiUrl}users/` + this.loggedUserId).subscribe((response: any) => {
-        this.loggedUser = response.data;
+      this.http.get<Response>(`${environment.apiUrl}users/` + this.loggedUserId).subscribe({
+        next: (response: any) => {
+          if (this.getJwtToken() === token) { this.loggedUser = response.data; }
+        },
+        error: () => {
+          if (this.getJwtToken() === token) { this.logout(); }
+        }
       })
     } else if (token) {
       this.logout();
@@ -54,19 +62,21 @@ export class AuthService {
   }
 
   private tokenExpired(decoded: any): boolean {
-    return !decoded || (decoded.exp != null && decoded.exp * 1000 <= Date.now());
+    if (!decoded) { return true; }
+    if (decoded.exp === undefined) { return false; }
+    return !Number.isFinite(decoded.exp) || decoded.exp * 1000 <= Date.now();
   }
 
   getUserRole(): string {
-    let role
-    if (this.getJwtToken()) { role = this.getDecodedAccessToken(this.getJwtToken()!).role } else { role = null }
-    return role
+    const token = this.getJwtToken();
+    const role = token ? this.getDecodedAccessToken(token)?.role : null;
+    return role;
   }
 
   getUserId(): string {
-    let id_user
-    if (this.getJwtToken()) { id_user = this.getDecodedAccessToken(this.getJwtToken()!).id_user } else { id_user = null }
-    return id_user
+    const token = this.getJwtToken();
+    const id_user = token ? this.getDecodedAccessToken(token)?.id_user : null;
+    return id_user;
   }
 
   logout() {
