@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { AuthGuard } from './auth.guard';
 
-const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
+const toastrMock = { success: () => undefined, error: () => undefined, warning: () => undefined, info: () => undefined };
 
 describe('AuthGuard', () => {
   let guard: AuthGuard;

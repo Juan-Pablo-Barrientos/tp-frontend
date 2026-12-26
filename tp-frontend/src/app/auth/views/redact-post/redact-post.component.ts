@@ -83,7 +83,7 @@ export class RedactPostComponent implements OnInit {
     formData.append('myImage',this.createPostForm.get('fileSource').value);
     formData.append('title',this.createPostForm.controls['titleControl'].value);
     formData.append('body',this.createPostForm.controls['bodyControl'].value );
-    formData.append('userId',this.authService.getUserId());
+    formData.append('userId',String(this.authService.getUserId() ?? ''));
     formData.append('categoryId',this.createPostForm.controls['categoryControl'].value );
     formData.append('provinceId',this.createPostForm.controls['provinceControl'].value );
     formData.append('requiresSubscription',"0");

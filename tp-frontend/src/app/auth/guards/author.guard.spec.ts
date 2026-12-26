@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { AuthorGuard } from './author.guard';
 
-const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
+const toastrMock = { success: () => undefined, error: () => undefined, warning: () => undefined, info: () => undefined };
 
 describe('AuthorGuard', () => {
   let guard: AuthorGuard;

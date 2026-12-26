@@ -1,9 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import { catchError, map, Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { jwtDecode } from 'jwt-decode';
+import { JwtPayload } from '../models/jwtPayload';
+import { LoggedUser } from '../../models/loggedUser';
+import { LoginResponse } from '../../models/Responses/loginResponse';
+import { UserResponse } from '../../models/Responses/userResponse';
 
 export const JWT_TOKEN_KEY = 'JWT_TOKEN';
 
@@ -17,14 +21,18 @@ export class AuthService {
   private loggedUserName!: string | null;
   private loggedUserRole!: number | null;
   private loggedUserId!: number | null;
-  public loggedUser: any | null;
+  public loggedUser: LoggedUser | null | undefined;
+  private sessionGeneration = 0;
 
   constructor(private http: HttpClient, private router: Router) { }
 
   login(user: { username: string, password: string }): Observable<boolean> {
-    return this.http.post<any>(`${environment.apiUrl}users/login`, user)
-      .pipe(tap((data) => { this.loggedUser = data.data; }),
-        tap((data) => data.data.jwt ? this.doLoginUser(user.username, data.data.jwt) : throwError(() => new Error('test'))),
+    return this.http.post<LoginResponse>(`${environment.apiUrl}users/login`, user)
+      .pipe(tap((data) => {
+        if (!data?.data?.jwt) { throw new Error('Login response without jwt'); }
+        this.loggedUser = data.data;
+        this.doLoginUser(user.username, data.data.jwt);
+      }),
         map(() => true),
         catchError(() => {
           return of(false);
@@ -36,8 +44,15 @@ export class AuthService {
     const decoded = token ? this.getDecodedAccessToken(token) : null;
     if (decoded?.id_user && !this.tokenExpired(decoded)) {
       this.loggedUserId = decoded.id_user
-      this.http.get<Response>(`${environment.apiUrl}users/` + this.loggedUserId).subscribe((response: any) => {
-        this.loggedUser = response.data;
+      const generation = this.sessionGeneration;
+      const isCurrentRestore = () => generation === this.sessionGeneration && this.getJwtToken() === token;
+      this.http.get<UserResponse>(`${environment.apiUrl}users/` + this.loggedUserId).subscribe({
+        next: (response) => {
+          if (isCurrentRestore()) { this.loggedUser = response.data; }
+        },
+        error: () => {
+          if (isCurrentRestore()) { this.logout(); }
+        }
       })
     } else if (token) {
       this.logout();
@@ -45,28 +60,30 @@ export class AuthService {
   }
 
 
-  getDecodedAccessToken(token: string): any {
+  getDecodedAccessToken(token: string): JwtPayload | null {
     try {
-      return jwtDecode(token);
+      return jwtDecode<JwtPayload>(token);
     } catch {
       return null;
     }
   }
 
-  private tokenExpired(decoded: any): boolean {
-    return !decoded || (decoded.exp != null && decoded.exp * 1000 <= Date.now());
+  private tokenExpired(decoded: JwtPayload | null): boolean {
+    if (!decoded) { return true; }
+    if (decoded.exp === undefined) { return false; }
+    return !Number.isFinite(decoded.exp) || decoded.exp * 1000 <= Date.now();
   }
 
-  getUserRole(): string {
-    let role
-    if (this.getJwtToken()) { role = this.getDecodedAccessToken(this.getJwtToken()!).role } else { role = null }
-    return role
+  getUserRole(): string | null | undefined {
+    const token = this.getJwtToken();
+    const role = token ? this.getDecodedAccessToken(token)?.role : null;
+    return role;
   }
 
-  getUserId(): string {
-    let id_user
-    if (this.getJwtToken()) { id_user = this.getDecodedAccessToken(this.getJwtToken()!).id_user } else { id_user = null }
-    return id_user
+  getUserId(): number | null | undefined {
+    const token = this.getJwtToken();
+    const id_user = token ? this.getDecodedAccessToken(token)?.id_user : null;
+    return id_user;
   }
 
   logout() {
@@ -91,11 +108,13 @@ export class AuthService {
     return this.loggedUser;
   }
   private doLoginUser(username: string, jwt: string) {
+    this.sessionGeneration++;
     this.loggedUserName = username;
     this.storeJwtToken(jwt);
   }
 
   private doLogoutUser() {
+    this.sessionGeneration++;
     this.loggedUserName = null;
     this.loggedUserRole = null;
     this.removeTokens();
