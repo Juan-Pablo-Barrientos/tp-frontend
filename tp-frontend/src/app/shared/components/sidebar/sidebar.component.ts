@@ -60,13 +60,13 @@ export class SidebarComponent implements OnInit {
     const voteRequest = {
       pollId:this.todayPoll.id,
       pollValueId:this.pollRadioForm.controls.poll_values.value,
-      userId:this.authService.loggedUser.id
+      userId:this.authService.loggedUser!.id
     }
     this.dataService.votePoll(voteRequest).subscribe(()=>{
       this.dataService.getTodayPoll().subscribe((response)=>{
         this.todayPoll=response.data
           const request:any={
-          userId: this.authService.loggedUser.id,
+          userId: this.authService.loggedUser!.id,
           pollId: response.data.id
           }
           this.dataService.getLoggedUserVote(request).subscribe((response)=>{

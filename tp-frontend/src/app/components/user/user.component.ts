@@ -56,7 +56,7 @@ export class UserComponent implements OnInit {
     const request = {
       oldPassword : this.passwordChangeForm.controls.oldPasswordControl.value,
       newPassword : this.passwordChangeForm.controls.newPasswordControl.value,
-      userId: this.authService.getDecodedAccessToken(this.authService.getJwtToken()!).id_user
+      userId: this.authService.getDecodedAccessToken(this.authService.getJwtToken()!)?.id_user
     }
     this.passwordChangeForm.reset()
     this.dataService.editUserPassword(request).subscribe({

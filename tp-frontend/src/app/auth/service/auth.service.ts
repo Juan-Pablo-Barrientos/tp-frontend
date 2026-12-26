@@ -7,6 +7,29 @@ import { jwtDecode } from 'jwt-decode';
 
 export const JWT_TOKEN_KEY = 'JWT_TOKEN';
 
+export interface JwtPayload {
+  id_user?: number;
+  role?: string;
+  exp?: number;
+}
+
+export interface LoggedUser {
+  id: number;
+  username: string;
+  role?: string;
+  rol?: number;
+  jwt?: string;
+  [key: string]: unknown;
+}
+
+interface LoginResponse {
+  data: LoggedUser;
+}
+
+interface UserResponse {
+  data: LoggedUser;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -17,13 +40,13 @@ export class AuthService {
   private loggedUserName!: string | null;
   private loggedUserRole!: number | null;
   private loggedUserId!: number | null;
-  public loggedUser: any | null;
+  public loggedUser: LoggedUser | null | undefined;
   private sessionGeneration = 0;
 
   constructor(private http: HttpClient, private router: Router) { }
 
   login(user: { username: string, password: string }): Observable<boolean> {
-    return this.http.post<any>(`${environment.apiUrl}users/login`, user)
+    return this.http.post<LoginResponse>(`${environment.apiUrl}users/login`, user)
       .pipe(tap((data) => {
         if (!data?.data?.jwt) { throw new Error('Login response without jwt'); }
         this.loggedUser = data.data;
@@ -42,8 +65,8 @@ export class AuthService {
       this.loggedUserId = decoded.id_user
       const generation = this.sessionGeneration;
       const isCurrentRestore = () => generation === this.sessionGeneration && this.getJwtToken() === token;
-      this.http.get<Response>(`${environment.apiUrl}users/` + this.loggedUserId).subscribe({
-        next: (response: any) => {
+      this.http.get<UserResponse>(`${environment.apiUrl}users/` + this.loggedUserId).subscribe({
+        next: (response) => {
           if (isCurrentRestore()) { this.loggedUser = response.data; }
         },
         error: () => {
@@ -56,27 +79,27 @@ export class AuthService {
   }
 
 
-  getDecodedAccessToken(token: string): any {
+  getDecodedAccessToken(token: string): JwtPayload | null {
     try {
-      return jwtDecode(token);
+      return jwtDecode<JwtPayload>(token);
     } catch {
       return null;
     }
   }
 
-  private tokenExpired(decoded: any): boolean {
+  private tokenExpired(decoded: JwtPayload | null): boolean {
     if (!decoded) { return true; }
     if (decoded.exp === undefined) { return false; }
     return !Number.isFinite(decoded.exp) || decoded.exp * 1000 <= Date.now();
   }
 
-  getUserRole(): string {
+  getUserRole(): string | null | undefined {
     const token = this.getJwtToken();
     const role = token ? this.getDecodedAccessToken(token)?.role : null;
     return role;
   }
 
-  getUserId(): string {
+  getUserId(): number | null | undefined {
     const token = this.getJwtToken();
     const id_user = token ? this.getDecodedAccessToken(token)?.id_user : null;
     return id_user;

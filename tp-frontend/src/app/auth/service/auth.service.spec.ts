@@ -29,7 +29,7 @@ describe('AuthService restoreLoggedUser', () => {
 
   beforeEach(() => {
     localStorage.removeItem(JWT_TOKEN_KEY);
-    http = { get: jasmine.createSpy('get').and.returnValue(of({ data: { id_user: 7, username: 'mock' } })) };
+    http = { get: jasmine.createSpy('get').and.returnValue(of({ data: { id: 7, id_user: 7, username: 'mock' } })) };
     router = { url: '/', navigate: jasmine.createSpy('navigate') };
     authService = new AuthService(http as any, router as any);
   });
@@ -56,7 +56,7 @@ describe('AuthService restoreLoggedUser', () => {
     localStorage.setItem(JWT_TOKEN_KEY, makeToken({ id_user: 7, exp }));
     authService.restoreLoggedUser();
     expect(http.get).toHaveBeenCalledWith(`${environment.apiUrl}users/7`);
-    expect(authService.loggedUser).toEqual({ id_user: 7, username: 'mock' });
+    expect(authService.loggedUser).toEqual({ id: 7, id_user: 7, username: 'mock' });
     expect(router.navigate).not.toHaveBeenCalled();
   });
 });
