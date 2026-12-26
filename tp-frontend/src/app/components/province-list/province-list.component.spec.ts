@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { ProvinceListComponent } from './province-list.component';
 
-const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
+const toastrMock = { success: () => undefined, error: () => undefined, warning: () => undefined, info: () => undefined };
 
 describe('ProvinceListComponent', () => {
   let component: ProvinceListComponent;

@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { RedactPostComponent } from './redact-post.component';
 
-const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
+const toastrMock = { success: () => undefined, error: () => undefined, warning: () => undefined, info: () => undefined };
 
 describe('RedactPostComponent', () => {
   let component: RedactPostComponent;

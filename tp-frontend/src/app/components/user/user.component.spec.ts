@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { UserComponent } from './user.component';
 
-const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
+const toastrMock = { success: () => undefined, error: () => undefined, warning: () => undefined, info: () => undefined };
 
 describe('AuthorComponent', () => {
   let component: UserComponent;

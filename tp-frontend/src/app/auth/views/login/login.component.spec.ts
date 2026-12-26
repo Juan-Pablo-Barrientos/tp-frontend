@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { LoginComponent } from './login.component';
 
-const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
+const toastrMock = { success: () => undefined, error: () => undefined, warning: () => undefined, info: () => undefined };
 
 describe('LoginComponent', () => {
   let component: LoginComponent;

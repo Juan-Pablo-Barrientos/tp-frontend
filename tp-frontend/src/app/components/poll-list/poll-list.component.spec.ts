@@ -6,7 +6,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { PollListComponent } from './poll-list.component';
 
-const toastrMock = { success: () => {}, error: () => {}, warning: () => {}, info: () => {} };
+const toastrMock = { success: () => undefined, error: () => undefined, warning: () => undefined, info: () => undefined };
 
 describe('PollListComponent', () => {
   let component: PollListComponent;
