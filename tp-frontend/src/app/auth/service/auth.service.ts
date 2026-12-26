@@ -18,6 +18,7 @@ export class AuthService {
   private loggedUserRole!: number | null;
   private loggedUserId!: number | null;
   public loggedUser: any | null;
+  private sessionGeneration = 0;
 
   constructor(private http: HttpClient, private router: Router) { }
 
@@ -39,12 +40,14 @@ export class AuthService {
     const decoded = token ? this.getDecodedAccessToken(token) : null;
     if (decoded?.id_user && !this.tokenExpired(decoded)) {
       this.loggedUserId = decoded.id_user
+      const generation = this.sessionGeneration;
+      const isCurrentRestore = () => generation === this.sessionGeneration && this.getJwtToken() === token;
       this.http.get<Response>(`${environment.apiUrl}users/` + this.loggedUserId).subscribe({
         next: (response: any) => {
-          if (this.getJwtToken() === token) { this.loggedUser = response.data; }
+          if (isCurrentRestore()) { this.loggedUser = response.data; }
         },
         error: () => {
-          if (this.getJwtToken() === token) { this.logout(); }
+          if (isCurrentRestore()) { this.logout(); }
         }
       })
     } else if (token) {
@@ -101,11 +104,13 @@ export class AuthService {
     return this.loggedUser;
   }
   private doLoginUser(username: string, jwt: string) {
+    this.sessionGeneration++;
     this.loggedUserName = username;
     this.storeJwtToken(jwt);
   }
 
   private doLogoutUser() {
+    this.sessionGeneration++;
     this.loggedUserName = null;
     this.loggedUserRole = null;
     this.removeTokens();
