@@ -85,7 +85,7 @@ reset() {
   this.editUserForm.controls['surnameControl'].setValue(this.user.surname)
   this.editUserForm.controls['emailControl'].setValue(this.user.email)
   this.editUserForm.controls['phoneControl'].setValue(this.user.phoneNumber)
-  this.editUserForm.controls['subscribed'].setValue(this.user.subscribed)
+  this.editUserForm.controls['subscribedControl'].setValue(this.user.subscribed)
   if (this.editUserForm.controls.bioControl.value!==''){
     this.editUserForm.controls['bioControl'].setValue(this.user.bio)
   }
