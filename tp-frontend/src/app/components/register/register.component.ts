@@ -92,5 +92,10 @@ export class RegisterComponent implements OnInit {
         });}
       }
     );
+    if (this.signUpForm.errors) {
+      Object.keys(this.signUpForm.errors).forEach(keyError => {
+        this.errors.push(keyError);
+      });
+    }
   }
 }
