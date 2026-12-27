@@ -43,7 +43,8 @@ export class LoginComponent implements OnInit {
         this.router.navigate(['/']);
       }else{
         this.toastr.error('Usuario y/o contraseña incorrectos.', 'Error 🥺' ,{positionClass:'toast-bottom-right'})}
-      });
+      }, () => {
+        this.toastr.error('Usuario y/o contraseña incorrectos.', 'Error 🥺' ,{positionClass:'toast-bottom-right'})});
   }
 
 
