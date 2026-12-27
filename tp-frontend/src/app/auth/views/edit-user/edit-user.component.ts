@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators, ValidationErrors, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormControl, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
 import { User } from 'src/app/models/user';
 import { DataService } from 'src/app/shared/services/data.service';
+import { getFormErrors } from 'src/app/shared/form-errors';
 
 @Component({
     selector: 'app-edit-user',
@@ -67,16 +68,15 @@ onSubmit() {
     this.toastr.error('Falta completar campos o los ha insertado mal', '🥺',{positionClass:'toast-top-center'})
     this.editUserForm.markAllAsTouched();
   }else {
+  const falloElRegistro = () => this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
   this.dataService.editUser(formData,parseInt(this.route.snapshot.paramMap.get("id")!)).subscribe(async (res:any) => {
   if (!res.error){
     this.toastr.success('El editado de usuario fue exitoso', 'Éxito',{positionClass:'toast-bottom-right'});
     this.router.navigate(['/user', this.user.id])
   }else{
-    this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
+    falloElRegistro();
   }
-}, () => {
-    this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
-})};
+}, falloElRegistro)};
 }
 
 reset() {
@@ -100,15 +100,7 @@ getUserNameControl() {
 }
 
 getFormValidationErrors() {
-  this.errors=[]
-  Object.keys(this.editUserForm.controls).forEach(key => {
-    const controlErrors: ValidationErrors = this.editUserForm.get(key).errors;
-    if(controlErrors != null) {
-        Object.keys(controlErrors).forEach(keyError => {
-        this.errors.push(keyError);
-      });}
-    }
-  );
+  this.errors = getFormErrors(this.editUserForm);
 }
 
 onFileChange(event:any) {

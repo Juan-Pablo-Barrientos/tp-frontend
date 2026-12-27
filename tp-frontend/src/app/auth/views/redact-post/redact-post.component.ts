@@ -1,9 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, ValidationErrors, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { DataService } from 'src/app/shared/services/data.service';
+import { getFormErrors } from 'src/app/shared/form-errors';
 import { AuthService } from '../../service/auth.service';
 
 @Component({
@@ -67,15 +68,7 @@ export class RedactPostComponent implements OnInit {
   }
 
   getFormValidationErrors() {
-    this.errors=[]
-    Object.keys(this.createPostForm.controls).forEach(key => {
-      const controlErrors: ValidationErrors = this.createPostForm.get(key).errors;
-      if(controlErrors != null) {
-          Object.keys(controlErrors).forEach(keyError => {
-          this.errors.push(keyError);
-        });}
-      }
-    );
+    this.errors = getFormErrors(this.createPostForm);
   }
 
   onSubmit(){

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { User } from 'src/app/models/user';
 import { DataService } from 'src/app/shared/services/data.service';
+import { getFormErrors } from 'src/app/shared/form-errors';
 
 @Component({
     selector: 'app-register',
@@ -83,19 +84,6 @@ export class RegisterComponent implements OnInit {
   }
 
   getFormValidationErrors() {
-    this.errors=[]
-    Object.keys(this.signUpForm.controls).forEach(key => {
-      const controlErrors: ValidationErrors = this.signUpForm.get(key).errors;
-      if(controlErrors != null) {
-          Object.keys(controlErrors).forEach(keyError => {
-          this.errors.push(keyError);
-        });}
-      }
-    );
-    if (this.signUpForm.errors) {
-      Object.keys(this.signUpForm.errors).forEach(keyError => {
-        this.errors.push(keyError);
-      });
-    }
+    this.errors = getFormErrors(this.signUpForm);
   }
 }
