@@ -59,7 +59,7 @@ onSubmit() {
   formData.append('email',this.editUserForm.controls['emailControl'].value );
   formData.append('phoneNumber',this.editUserForm.controls['phoneControl'].value );
   formData.append('subscribed',this.editUserForm.controls['subscribedControl'].value );
-  if (this.editUserForm.controls.bioControl.value!==''){
+  if (this.editUserForm.controls.bioControl.value){
     formData.append('bio',this.editUserForm.controls['bioControl'].value );
   }
   console.log(this.errors)
@@ -74,6 +74,8 @@ onSubmit() {
   }else{
     this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
   }
+}, () => {
+    this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
 })};
 }
 
