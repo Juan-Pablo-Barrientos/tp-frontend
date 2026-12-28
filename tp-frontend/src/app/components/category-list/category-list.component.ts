@@ -30,9 +30,7 @@ export class CategoryListComponent implements OnInit {
 
  ngOnInit(): void {
 
-   this.dataService.getCategories().subscribe((response:RequestResponse<Category[]>)=>{
-     this.categories=response.data;
-   })
+   this.refreshCategoryList();
 
 
    this.createCategoryForm=new FormGroup({
@@ -147,8 +145,13 @@ deleteCategory(idCategory:number){
  }
 
  refreshCategoryList(){
-   this.dataService.getCategories().subscribe((response:RequestResponse<Category[]>)=>{
-     this.categories=response.data;
- })}
+   this.dataService.getCategories().subscribe({
+     next: (response:RequestResponse<Category[]>)=>{
+       if (Array.isArray(response?.data)) this.categories=response.data;
+     },
+     error: () => {
+       this.toastr.error('Fallo el cargar de la categoría', '🥺',{positionClass:'toast-bottom-right'})
+     }
+   })}
 }
 

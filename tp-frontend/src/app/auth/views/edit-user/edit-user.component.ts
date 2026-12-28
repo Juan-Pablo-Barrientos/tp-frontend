@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators, ValidationErrors, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormControl, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
 import { User } from 'src/app/models/user';
 import { DataService } from 'src/app/shared/services/data.service';
+import { getFormErrors } from 'src/app/shared/form-errors';
 
 @Component({
     selector: 'app-edit-user',
@@ -59,7 +60,7 @@ onSubmit() {
   formData.append('email',this.editUserForm.controls['emailControl'].value );
   formData.append('phoneNumber',this.editUserForm.controls['phoneControl'].value );
   formData.append('subscribed',this.editUserForm.controls['subscribedControl'].value );
-  if (this.editUserForm.controls.bioControl.value!==''){
+  if (this.editUserForm.controls.bioControl.value){
     formData.append('bio',this.editUserForm.controls['bioControl'].value );
   }
   console.log(this.errors)
@@ -67,14 +68,15 @@ onSubmit() {
     this.toastr.error('Falta completar campos o los ha insertado mal', '🥺',{positionClass:'toast-top-center'})
     this.editUserForm.markAllAsTouched();
   }else {
+  const falloElRegistro = () => this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
   this.dataService.editUser(formData,parseInt(this.route.snapshot.paramMap.get("id")!)).subscribe(async (res:any) => {
   if (!res.error){
     this.toastr.success('El editado de usuario fue exitoso', 'Éxito',{positionClass:'toast-bottom-right'});
     this.router.navigate(['/user', this.user.id])
   }else{
-    this.toastr.error('Fallo el registro', '🥺',{positionClass:'toast-bottom-right'});
+    falloElRegistro();
   }
-})};
+}, falloElRegistro)};
 }
 
 reset() {
@@ -85,10 +87,8 @@ reset() {
   this.editUserForm.controls['surnameControl'].setValue(this.user.surname)
   this.editUserForm.controls['emailControl'].setValue(this.user.email)
   this.editUserForm.controls['phoneControl'].setValue(this.user.phoneNumber)
-  this.editUserForm.controls['subscribed'].setValue(this.user.subscribed)
-  if (this.editUserForm.controls.bioControl.value!==''){
-    this.editUserForm.controls['bioControl'].setValue(this.user.bio)
-  }
+  this.editUserForm.controls['subscribedControl'].setValue(this.user.subscribed)
+  this.editUserForm.controls['bioControl'].setValue(this.user.bio)
 }
 
 getFormControl() {
@@ -100,15 +100,7 @@ getUserNameControl() {
 }
 
 getFormValidationErrors() {
-  this.errors=[]
-  Object.keys(this.editUserForm.controls).forEach(key => {
-    const controlErrors: ValidationErrors = this.editUserForm.get(key).errors;
-    if(controlErrors != null) {
-        Object.keys(controlErrors).forEach(keyError => {
-        this.errors.push(keyError);
-      });}
-    }
-  );
+  this.errors = getFormErrors(this.editUserForm);
 }
 
 onFileChange(event:any) {

@@ -31,6 +31,8 @@ export class LoginComponent implements OnInit {
 
     this.authService.logout();
 
+    const credencialesIncorrectas = () => this.toastr.error('Usuario y/o contraseña incorrectos.', 'Error 🥺' ,{positionClass:'toast-bottom-right'});
+
     this.authService.login(
       {
         username: this.loginForm.controls.usernameControl.value,
@@ -42,8 +44,8 @@ export class LoginComponent implements OnInit {
         this.toastr.success('Sesión iniciada.','¡Éxito! 🥳',{positionClass:'toast-bottom-right'})
         this.router.navigate(['/']);
       }else{
-        this.toastr.error('Usuario y/o contraseña incorrectos.', 'Error 🥺' ,{positionClass:'toast-bottom-right'})}
-      });
+        credencialesIncorrectas()}
+      }, credencialesIncorrectas);
   }
 
 
