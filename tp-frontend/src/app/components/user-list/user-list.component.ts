@@ -31,18 +31,22 @@ export class UserListComponent implements OnInit {
    }
 
    refreshUserList(){
-    this.dataService.getUsers().subscribe((response:RequestResponse<Author[]>)=>{
-      this.users=response.data;
-      this.users.sort(this.GetSortOrder('role'))
+    this.dataService.getUsers().subscribe({
+      next: (response:RequestResponse<Author[]>)=>{
+        if (Array.isArray(response?.data)) {
+          this.users=response.data;
+          this.users.sort(this.GetSortOrder('role'))
+        }
+      },
+      error: () => {
+        this.toastr.error('Error al cargar los usuarios', '🥺',{positionClass:'toast-bottom-right'})
+      }
     })
   }
 
   ngOnInit(): void {
 
-    this.dataService.getUsers().subscribe((response:any)=>{
-      this.users=response.data;
-      this.users.sort(this.GetSortOrder('role'))
-    })
+    this.refreshUserList();
 
   }
 
