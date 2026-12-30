@@ -118,9 +118,7 @@ deleteCategory(idCategory:number){
        this.modalService.dismissAll();
        this.refreshCategoryList();
      }else {
-      this.toastr.success('Se ha borrado la categoria', 'Éxito',{positionClass:'toast-bottom-right'})
-      this.modalService.dismissAll();
-      this.refreshCategoryList();
+      this.toastr.error('Error al borrar la categoría', '🥺',{positionClass:'toast-bottom-right'})
      }}
     })
  }
