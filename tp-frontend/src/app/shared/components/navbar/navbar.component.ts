@@ -27,7 +27,7 @@ export class NavbarComponent implements OnInit {
       }
     })
     this.dataService.mostClickedPosts$.subscribe((response) => {
-      if (response.data) {
+      if (response?.data) {
         this.mostClickedPosts = response.data.slice(0,5);
       }
     });
