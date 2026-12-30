@@ -36,12 +36,16 @@ export class PollListComponent implements OnInit {
 
  ngOnInit(): void {
 
-   this.dataService.getPolls().subscribe((response:RequestResponse<Poll[]>)=>{
-     this.polls=response.data;
-   })
+   this.refreshPollList();
 
-   this.dataService.getCategories().subscribe((response:any)=>{
-    this.categories=response.data;
+   this.dataService.getCategories().subscribe({
+     next: (response:any)=>{
+       if (Array.isArray(response?.data)) this.categories=response.data;
+       else this.toastr.error('Fallo el cargar de la categoría', '🥺',{positionClass:'toast-bottom-right'})
+     },
+     error: () => {
+       this.toastr.error('Fallo el cargar de la categoría', '🥺',{positionClass:'toast-bottom-right'})
+     }
    })
 
    this.minDate=new Date().toISOString().split('T')[0];
@@ -183,9 +187,7 @@ deletePoll(idPoll:number){
        this.modalService.dismissAll();
        this.refreshPollList();
      }else {
-      this.toastr.success('Se ha borrado la encuesta', 'Éxito',{positionClass:'toast-bottom-right'})
-      this.modalService.dismissAll();
-      this.refreshPollList();
+      this.toastr.error('Error al borrar la encuesta', '🥺',{positionClass:'toast-bottom-right'})
      }}
     })
  }
@@ -210,9 +212,15 @@ deletePoll(idPoll:number){
  }
 
  refreshPollList(){
-   this.dataService.getPolls().subscribe((response:RequestResponse<Poll[]>)=>{
-     this.polls=response.data;
- })}
+   this.dataService.getPolls().subscribe({
+     next: (response:RequestResponse<Poll[]>)=>{
+       if (Array.isArray(response?.data)) this.polls=response.data;
+       else this.toastr.error('Fallo el cargar de la encuesta', '🥺',{positionClass:'toast-bottom-right'})
+     },
+     error: () => {
+       this.toastr.error('Fallo el cargar de la encuesta', '🥺',{positionClass:'toast-bottom-right'})
+     }
+   })}
  onDateChange(){
   return null
  }
