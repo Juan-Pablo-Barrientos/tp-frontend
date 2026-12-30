@@ -35,12 +35,15 @@ export class UserComponent implements OnInit {
 
   ngOnInit(): void {
     this.idUser = parseInt(this.route.snapshot.paramMap.get("id") ?? "0");
-    this.dataService.getUserWithPosts(this.idUser).subscribe(
-      (response: RequestResponse<Author>) => {
+    this.dataService.getUserWithPosts(this.idUser).subscribe({
+      next: (response: RequestResponse<Author>) => {
         this.user = response.data;
         this.posts = response.data.Posts
+      },
+      error: () => {
+        this.toastr.error('Fallo el cargar del usuario', '🥺',{positionClass:'toast-bottom-right'})
       }
-    );
+    });
   }
 
   openPasswordChange(content: any) {
