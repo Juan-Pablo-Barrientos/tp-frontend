@@ -55,12 +55,17 @@ export class PostDetailsComponent implements OnInit {
   }
 
   onClickDeleteButton(idPost:string){
-    this.dataService.deletePost(idPost).subscribe(async (res:ResponseWithMessage<Post>) => {
-      if (!res.error){
-        this.toastr.success('La noticia fue borrada', 'Éxito',{positionClass:'toast-bottom-right'});
-        this.router.navigate(['/']);
-      }else{
-        this.toastr.error('La noticia fue borrada', '🥺',{positionClass:'toast-bottom-right'});
+    this.dataService.deletePost(idPost).subscribe({
+      next: (res:ResponseWithMessage<Post>) => {
+        if (res && !res.error){
+          this.toastr.success('La noticia fue borrada', 'Éxito',{positionClass:'toast-bottom-right'});
+          this.router.navigate(['/']);
+        }else{
+          this.toastr.error('Error al borrar la noticia', '🥺',{positionClass:'toast-bottom-right'});
+        }
+      },
+      error: () => {
+        this.toastr.error('Error al borrar la noticia', '🥺',{positionClass:'toast-bottom-right'});
       }
     })
   }
