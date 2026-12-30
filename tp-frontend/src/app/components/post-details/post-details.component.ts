@@ -91,6 +91,7 @@ openDelete(content: any) {
     const text = this.newCommentText.trim();
     if (!text) { return; }
     const rating = Math.min(5, Math.max(1, Number(this.newCommentRating) || 5));
+    this.loadComments();
     this.comments = [{ id: `${Date.now()}`, author: this.authService.loggedUser?.username ?? 'Anónimo', text, rating, date: new Date().toISOString() }, ...this.comments];
     localStorage.setItem(this.commentsKey(), JSON.stringify(this.comments));
     this.newCommentText = '';
