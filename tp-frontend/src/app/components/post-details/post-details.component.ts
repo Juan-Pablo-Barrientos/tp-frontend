@@ -42,8 +42,25 @@ export class PostDetailsComponent implements OnInit, OnDestroy {
 
     this.routeSubscription = this.route.params.subscribe(() => {
       this.idPost = this.route.snapshot.paramMap.get("id")!;
-      this.dataService.getPostsByIdWithAuthor(parseInt(this.idPost)).subscribe((response: RequestResponse<Post>) => {
-        this.postDetails = response.data;
+      const postId = parseInt(this.idPost);
+      this.dataService.getPostsByIdWithAuthor(postId).subscribe({
+        next: (response: RequestResponse<Post>) => {
+          if (response?.data) {
+            this.postDetails = response.data;
+            // El GET ya no suma lecturas: se registra la vista explicitamente
+            // (una por emision) y se refleja el click devuelto en pantalla.
+            this.dataService.registerPostView?.(postId)?.subscribe({
+              next: (viewResponse: any) => {
+                const clicks = viewResponse?.data?.clicks ?? viewResponse?.clicks;
+                if (typeof clicks === 'number' && this.postDetails?.id === postId) {
+                  this.postDetails.clicks = clicks;
+                }
+              },
+              error: () => {},
+            });
+          }
+        },
+        error: () => {},
       });
       this.loadComments();
       });
@@ -54,13 +71,18 @@ export class PostDetailsComponent implements OnInit, OnDestroy {
   }
 
   onClickDeleteButton(idPost:string){
-    this.dataService.deletePost(idPost).subscribe(async (res:ResponseWithMessage<Post>) => {
-      if (!res.error){
-        this.toastr.success('La noticia fue borrada', 'Éxito',{positionClass:'toast-bottom-right'});
-        this.router.navigate(['/']);
-      }else{
-        this.toastr.error('La noticia fue borrada', '🥺',{positionClass:'toast-bottom-right'});
-      }
+    this.dataService.deletePost(idPost).subscribe({
+      next: async (res:ResponseWithMessage<Post>) => {
+        if (res && !res.error){
+          this.toastr.success('La noticia fue borrada', 'Éxito',{positionClass:'toast-bottom-right'});
+          this.router.navigate(['/']);
+        }else{
+          this.toastr.error('No se pudo borrar la noticia', '🥺',{positionClass:'toast-bottom-right'});
+        }
+      },
+      error: () => {
+        this.toastr.error('No se pudo borrar la noticia', '🥺',{positionClass:'toast-bottom-right'});
+      },
     })
   }
 
