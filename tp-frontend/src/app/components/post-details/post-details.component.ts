@@ -80,7 +80,8 @@ openDelete(content: any) {
 
   loadComments(): void {
     try {
-      this.comments = JSON.parse(localStorage.getItem(this.commentsKey()) ?? '[]');
+      const parsed = JSON.parse(localStorage.getItem(this.commentsKey()) ?? '[]');
+      this.comments = Array.isArray(parsed) ? parsed : [];
     } catch {
       this.comments = [];
     }
