@@ -42,20 +42,30 @@ export class PostDetailsComponent implements OnInit {
 
     this.routeSubscription = this.route.params.subscribe(() => {
       this.idPost = this.route.snapshot.paramMap.get("id")!;
-      this.dataService.getPostsByIdWithAuthor(parseInt(this.idPost)).subscribe((response: RequestResponse<Post>) => {
-        this.postDetails = response.data;
+      this.dataService.getPostsByIdWithAuthor(parseInt(this.idPost)).subscribe({
+        next: (response: RequestResponse<Post>) => {
+          if (response?.data) this.postDetails = response.data;
+        },
+        error: () => {
+          this.toastr.error('Error al cargar la noticia', '🥺',{positionClass:'toast-bottom-right'});
+        }
       });
       this.loadComments();
       });
   }
 
   onClickDeleteButton(idPost:string){
-    this.dataService.deletePost(idPost).subscribe(async (res:ResponseWithMessage<Post>) => {
-      if (!res.error){
-        this.toastr.success('La noticia fue borrada', 'Éxito',{positionClass:'toast-bottom-right'});
-        this.router.navigate(['/']);
-      }else{
-        this.toastr.error('La noticia fue borrada', '🥺',{positionClass:'toast-bottom-right'});
+    this.dataService.deletePost(idPost).subscribe({
+      next: (res:ResponseWithMessage<Post>) => {
+        if (res && !res.error){
+          this.toastr.success('La noticia fue borrada', 'Éxito',{positionClass:'toast-bottom-right'});
+          this.router.navigate(['/']);
+        }else{
+          this.toastr.error('Error al borrar la noticia', '🥺',{positionClass:'toast-bottom-right'});
+        }
+      },
+      error: () => {
+        this.toastr.error('Error al borrar la noticia', '🥺',{positionClass:'toast-bottom-right'});
       }
     })
   }

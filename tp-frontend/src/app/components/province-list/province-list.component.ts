@@ -122,9 +122,7 @@ deleteProvince(idProvince: number){
        this.modalService.dismissAll();
        this.refreshProvinceList();
      }else {
-      this.toastr.success('Se ha borrado la provincia', 'Éxito',{positionClass:'toast-bottom-right'})
-      this.modalService.dismissAll();
-      this.refreshProvinceList();
+      this.toastr.error('Error al borrar la provincia', '🥺',{positionClass:'toast-bottom-right'})
      }}
     })
  }

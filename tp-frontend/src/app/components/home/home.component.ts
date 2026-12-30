@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DataService } from 'src/app/shared/services/data.service';
 import { ActivatedRoute } from '@angular/router';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
@@ -6,6 +6,7 @@ import { Post } from 'src/app/models/post';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbAccordionDirective, NgbAccordionItem, NgbAccordionHeader, NgbAccordionToggle, NgbAccordionButton, NgbAccordionCollapse, NgbAccordionBody } from '@ng-bootstrap/ng-bootstrap/accordion';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap/collapse';
+import { ToastrService } from 'ngx-toastr';
 import { CardComponent } from '../card/card.component';
 
 @Component({
@@ -14,14 +15,15 @@ import { CardComponent } from '../card/card.component';
     styleUrls: ['./home.component.scss'],
     imports: [NgbAccordionDirective, NgbAccordionItem, NgbAccordionHeader, NgbAccordionToggle, NgbAccordionButton, NgbCollapse, NgbAccordionCollapse, NgbAccordionBody, FormsModule, ReactiveFormsModule, CardComponent]
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   posts: Post[] = [];
+  queryParamsSubscription: any;
   id_category: any;
   filterForm: any;
   id_province: any;
   categories: any;
   provinces: any;
-  constructor(public dataService: DataService, private route: ActivatedRoute) { }
+  constructor(public dataService: DataService, private route: ActivatedRoute, private toastr: ToastrService) { }
   titleSearch: any = "";
 
   ngOnInit(): void {
@@ -39,12 +41,25 @@ export class HomeComponent implements OnInit {
     this.provinces=response.data;
    })
 
-    this.route.queryParams.subscribe(params => {
+    this.queryParamsSubscription = this.route.queryParams.subscribe(params => {
       this.titleSearch = params["searchbar"] ?? "";
-      this.dataService.getPosts(this.titleSearch, null, null).subscribe((response: RequestResponse<Post[]>) => {
-        this.dataService.posts = response.data;
-      });
+      this.loadPosts(this.titleSearch, null, null);
     })
+  }
+
+  ngOnDestroy(): void {
+    this.queryParamsSubscription?.unsubscribe();
+  }
+
+  private loadPosts(title: any, categoryId: any, provinceId: any) {
+    this.dataService.getPosts(title, categoryId, provinceId).subscribe({
+      next: (response: RequestResponse<Post[]>) => {
+        if (Array.isArray(response?.data)) this.dataService.posts = response.data;
+      },
+      error: () => {
+        this.toastr?.error('Error al cargar las noticias', '🥺',{positionClass:'toast-bottom-right'})
+      }
+    });
   }
 
   cleanFilter(){
@@ -52,15 +67,11 @@ export class HomeComponent implements OnInit {
     this.id_province=null
     this.filterForm.reset()
     this.filterForm.controls.province.setValue('')
-    this.dataService.getPosts(this.titleSearch ??= "",null,null).subscribe((response: any) => {
-    this.dataService.posts = response.data;
-    });
+    this.loadPosts(this.titleSearch ??= "",null,null);
   }
 
   filter(){
       this.dataService.posts=[]
-      this.dataService.getPosts('', this.filterForm.controls.category.value, this.filterForm.controls.province.value ).subscribe((response: any) => {
-      this.dataService.posts = response.data;
-    });}
+      this.loadPosts('', this.filterForm.controls.category.value, this.filterForm.controls.province.value );}
 
 }

@@ -25,8 +25,13 @@ export class DataService {
   constructor(private http: HttpClient) { }
 
   reloadMostClickedPosts() {
-    this.getMostClickedPosts().subscribe((response: any) => {
-      this.mostClickedPosts$.next(response);
+    this.getMostClickedPosts().subscribe({
+      next: (response: any) => {
+        this.mostClickedPosts$.next(response);
+      },
+      error: () => {
+        // ante error se conserva el ultimo valor del subject
+      }
     });
   }
 
@@ -38,8 +43,13 @@ export class DataService {
           if (position) {
             lat = position.coords.latitude;
             lng = position.coords.longitude;
-            this.getCurrentWeather(lat, lng).subscribe((response:any)=>{
-              this.todayWeather$.next(response.data)
+            this.getCurrentWeather(lat, lng).subscribe({
+              next: (response:any)=>{
+                if (response?.data) this.todayWeather$.next(response.data)
+              },
+              error: () => {
+                // ante error se conserva el ultimo valor del subject
+              }
             })
           }
         },
@@ -50,9 +60,14 @@ export class DataService {
   }
 
   reloadtodayPoll() {
-    this.getTodayPoll().subscribe((response: any) => {
-      if (response){
-      this.todayPoll$.next(response);
+    this.getTodayPoll().subscribe({
+      next: (response: any) => {
+        if (response){
+        this.todayPoll$.next(response);
+        }
+      },
+      error: () => {
+        // ante error se conserva el ultimo valor del subject
       }
     });
   }
