@@ -93,7 +93,6 @@ export const routes: Routes = [
     path: 'editUser/:id',
     component: EditUserComponent,
     canActivate: [EditUserGuard],
-    canMatch: [EditUserGuard],
     title: 'Fake News'
   },
   {

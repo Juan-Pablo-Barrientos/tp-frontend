@@ -59,7 +59,7 @@ export class HomeComponent implements OnInit {
 
   filter(){
       this.dataService.posts=[]
-      this.dataService.getPosts('', this.filterForm.controls.category.value, this.filterForm.controls.province.value ).subscribe((response: any) => {
+      this.dataService.getPosts(this.titleSearch ?? '', this.filterForm.controls.category.value, this.filterForm.controls.province.value ).subscribe((response: any) => {
       this.dataService.posts = response.data;
     });}
 

@@ -10,25 +10,16 @@ export class EditUserGuard {
 
   constructor(private authService: AuthService, private router: Router, private toastr: ToastrService) { }
 
+  // Sin canMatch: ese hook recibe la config de ruta (sin paramMap), no el
+  // snapshot; el id solo está disponible en canActivate.
   canActivate(route: ActivatedRouteSnapshot): boolean | UrlTree {
-    return this.checkEditUserAccess(route, true);
-  }
-
-  canMatch(route: ActivatedRouteSnapshot): boolean | UrlTree {
-    return this.checkEditUserAccess(route, false);
-  }
-
-  private checkEditUserAccess(route: ActivatedRouteSnapshot, showToast: boolean): boolean | UrlTree {
     const id = route?.paramMap?.get('id');
     if (this.authService.isLoggedIn() &&
       (this.authService.getUserRole() === 'Admin' || String(this.authService.getUserId()) === String(id))) {
       return true;
     }
 
-    if (showToast) {
-      this.toastr.error('No tiene permiso para acceder a esta seccion.', 'Error 🥺', { positionClass: 'toast-bottom-right' });
-    }
-
+    this.toastr.error('No tiene permiso para acceder a esta seccion.', 'Error 🥺', { positionClass: 'toast-bottom-right' });
     return this.router.parseUrl('');
   }
 }
