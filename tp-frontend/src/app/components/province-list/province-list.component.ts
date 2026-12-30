@@ -152,6 +152,7 @@ deleteProvince(idProvince: number){
    this.dataService.getProvinces().subscribe({
      next: (response:RequestResponse<Province[]>)=>{
        if (Array.isArray(response?.data)) this.provinces=response.data;
+       else this.toastr.error('Fallo el cargar de la provincia', '🥺',{positionClass:'toast-bottom-right'})
      },
      error: () => {
        this.toastr.error('Fallo el cargar de la provincia', '🥺',{positionClass:'toast-bottom-right'})

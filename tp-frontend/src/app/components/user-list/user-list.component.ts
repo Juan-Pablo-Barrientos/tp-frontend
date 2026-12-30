@@ -36,6 +36,8 @@ export class UserListComponent implements OnInit {
         if (Array.isArray(response?.data)) {
           this.users=response.data;
           this.users.sort(this.GetSortOrder('role'))
+        } else {
+          this.toastr.error('Error al cargar los usuarios', '🥺',{positionClass:'toast-bottom-right'})
         }
       },
       error: () => {

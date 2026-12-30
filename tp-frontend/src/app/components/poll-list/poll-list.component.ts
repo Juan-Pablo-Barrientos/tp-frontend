@@ -41,6 +41,7 @@ export class PollListComponent implements OnInit {
    this.dataService.getCategories().subscribe({
      next: (response:any)=>{
        if (Array.isArray(response?.data)) this.categories=response.data;
+       else this.toastr.error('Fallo el cargar de la categoría', '🥺',{positionClass:'toast-bottom-right'})
      },
      error: () => {
        this.toastr.error('Fallo el cargar de la categoría', '🥺',{positionClass:'toast-bottom-right'})
@@ -214,6 +215,7 @@ deletePoll(idPoll:number){
    this.dataService.getPolls().subscribe({
      next: (response:RequestResponse<Poll[]>)=>{
        if (Array.isArray(response?.data)) this.polls=response.data;
+       else this.toastr.error('Fallo el cargar de la encuesta', '🥺',{positionClass:'toast-bottom-right'})
      },
      error: () => {
        this.toastr.error('Fallo el cargar de la encuesta', '🥺',{positionClass:'toast-bottom-right'})
