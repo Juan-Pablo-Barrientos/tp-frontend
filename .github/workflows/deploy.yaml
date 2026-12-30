@@ -9,7 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: desarrollo-de-software3
+      VERCEL_ORG_ID: team_BJoFkHjfE0KdJxzPp4Q4p1PM
+      VERCEL_PROJECT_ID: prj_7xp353cUfyKoVej5jmkIAtaFpmeu
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,4 +18,4 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: tp-frontend/package-lock.json
-      - run: npx vercel deploy --prod --yes --scope desarrollo-de-software3
+      - run: npx vercel deploy --prod --yes
