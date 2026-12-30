@@ -45,7 +45,7 @@ export class NavbarComponent implements OnInit {
   }
 
   inputChange() {
-    if (this.title.length === 0) {
+    if (!this.title) {
       this.search();
     }
   }
