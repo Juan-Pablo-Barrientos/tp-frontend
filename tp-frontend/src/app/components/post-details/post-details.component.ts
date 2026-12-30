@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/auth/service/auth.service';
@@ -25,7 +25,7 @@ interface PostComment {
     styleUrls: ['./post-details.component.scss'],
     imports: [CommonModule, RouterLink, FaIconComponent, FormsModule]
 })
-export class PostDetailsComponent implements OnInit {
+export class PostDetailsComponent implements OnInit, OnDestroy {
   faTrash=faTrash
   faPencil=faPencil
   postDetails: Post = new Post();
@@ -47,6 +47,10 @@ export class PostDetailsComponent implements OnInit {
       });
       this.loadComments();
       });
+  }
+
+  ngOnDestroy(): void {
+    this.routeSubscription?.unsubscribe();
   }
 
   onClickDeleteButton(idPost:string){
