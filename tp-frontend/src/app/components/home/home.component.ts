@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DataService } from 'src/app/shared/services/data.service';
 import { ActivatedRoute } from '@angular/router';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
@@ -14,8 +14,9 @@ import { CardComponent } from '../card/card.component';
     styleUrls: ['./home.component.scss'],
     imports: [NgbAccordionDirective, NgbAccordionItem, NgbAccordionHeader, NgbAccordionToggle, NgbAccordionButton, NgbCollapse, NgbAccordionCollapse, NgbAccordionBody, FormsModule, ReactiveFormsModule, CardComponent]
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   posts: Post[] = [];
+  queryParamsSubscription: any;
   id_category: any;
   filterForm: any;
   id_province: any;
@@ -41,10 +42,19 @@ export class HomeComponent implements OnInit {
 
     this.route.queryParams.subscribe(params => {
       this.titleSearch = params["searchbar"] ?? "";
-      this.dataService.getPosts(this.titleSearch, null, null).subscribe((response: RequestResponse<Post[]>) => {
-        this.dataService.posts = response.data;
-      });
+      this.loadPosts(this.titleSearch, null, null);
     })
+  }
+
+  private loadPosts(title: any, categoryId: any, provinceId: any) {
+    this.dataService.getPosts(title, categoryId, provinceId).subscribe({
+      next: (response: RequestResponse<Post[]>) => {
+        if (Array.isArray(response?.data)) this.dataService.posts = response.data;
+      },
+      error: () => {
+        // ante error se conserva la lista previa
+      }
+    });
   }
 
   cleanFilter(){
@@ -52,15 +62,11 @@ export class HomeComponent implements OnInit {
     this.id_province=null
     this.filterForm.reset()
     this.filterForm.controls.province.setValue('')
-    this.dataService.getPosts(this.titleSearch ??= "",null,null).subscribe((response: any) => {
-    this.dataService.posts = response.data;
-    });
+    this.loadPosts(this.titleSearch ??= "",null,null);
   }
 
   filter(){
       this.dataService.posts=[]
-      this.dataService.getPosts('', this.filterForm.controls.category.value, this.filterForm.controls.province.value ).subscribe((response: any) => {
-      this.dataService.posts = response.data;
-    });}
+      this.loadPosts('', this.filterForm.controls.category.value, this.filterForm.controls.province.value );}
 
 }
