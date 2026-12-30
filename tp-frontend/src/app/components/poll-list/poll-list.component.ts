@@ -36,12 +36,15 @@ export class PollListComponent implements OnInit {
 
  ngOnInit(): void {
 
-   this.dataService.getPolls().subscribe((response:RequestResponse<Poll[]>)=>{
-     this.polls=response.data;
-   })
+   this.refreshPollList();
 
-   this.dataService.getCategories().subscribe((response:any)=>{
-    this.categories=response.data;
+   this.dataService.getCategories().subscribe({
+     next: (response:any)=>{
+       if (Array.isArray(response?.data)) this.categories=response.data;
+     },
+     error: () => {
+       this.toastr.error('Fallo el cargar de la categoría', '🥺',{positionClass:'toast-bottom-right'})
+     }
    })
 
    this.minDate=new Date().toISOString().split('T')[0];
@@ -210,9 +213,14 @@ deletePoll(idPoll:number){
  }
 
  refreshPollList(){
-   this.dataService.getPolls().subscribe((response:RequestResponse<Poll[]>)=>{
-     this.polls=response.data;
- })}
+   this.dataService.getPolls().subscribe({
+     next: (response:RequestResponse<Poll[]>)=>{
+       if (Array.isArray(response?.data)) this.polls=response.data;
+     },
+     error: () => {
+       this.toastr.error('Fallo el cargar de la encuesta', '🥺',{positionClass:'toast-bottom-right'})
+     }
+   })}
  onDateChange(){
   return null
  }
