@@ -37,8 +37,12 @@ export class UserComponent implements OnInit {
     this.idUser = parseInt(this.route.snapshot.paramMap.get("id") ?? "0");
     this.dataService.getUserWithPosts(this.idUser).subscribe({
       next: (response: RequestResponse<Author>) => {
-        this.user = response.data;
-        this.posts = response.data.Posts
+        if (response?.data) {
+          this.user = response.data;
+          this.posts = response.data.Posts ?? []
+        } else {
+          this.toastr.error('Fallo el cargar del usuario', '🥺',{positionClass:'toast-bottom-right'})
+        }
       },
       error: () => {
         this.toastr.error('Fallo el cargar del usuario', '🥺',{positionClass:'toast-bottom-right'})
@@ -56,7 +60,7 @@ export class UserComponent implements OnInit {
   }
 
   onSubmitPassword(){
-    const userId = this.authService.getDecodedAccessToken(this.authService.getJwtToken()!)?.id_user;
+    const userId = this.authService.getUserId();
     if (userId == null){
       this.toastr.error('No se pudo cambiar la contraseña', '🥺',{positionClass:'toast-bottom-right'});
       return;

@@ -99,6 +99,7 @@ openDelete(content: any) {
   }
 
   deleteComment(id: string): void {
+    this.loadComments();
     const index = this.comments.findIndex((c) => c.id === id);
     if (index >= 0) this.comments.splice(index, 1);
     localStorage.setItem(this.commentsKey(), JSON.stringify(this.comments));
