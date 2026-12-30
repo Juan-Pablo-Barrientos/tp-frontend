@@ -25,8 +25,13 @@ export class DataService {
   constructor(private http: HttpClient) { }
 
   reloadMostClickedPosts() {
-    this.getMostClickedPosts().subscribe((response: any) => {
-      this.mostClickedPosts$.next(response);
+    this.getMostClickedPosts().subscribe({
+      next: (response: any) => {
+        this.mostClickedPosts$.next(response);
+      },
+      error: () => {
+        // ante error se conserva el ultimo valor del subject
+      }
     });
   }
 
