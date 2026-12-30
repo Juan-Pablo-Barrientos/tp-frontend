@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/auth/service/auth.service';
@@ -25,7 +25,7 @@ interface PostComment {
     styleUrls: ['./post-details.component.scss'],
     imports: [CommonModule, RouterLink, FaIconComponent, FormsModule]
 })
-export class PostDetailsComponent implements OnInit {
+export class PostDetailsComponent implements OnInit, OnDestroy {
   faTrash=faTrash
   faPencil=faPencil
   postDetails: Post = new Post();
@@ -47,6 +47,10 @@ export class PostDetailsComponent implements OnInit {
       });
       this.loadComments();
       });
+  }
+
+  ngOnDestroy(): void {
+    this.routeSubscription?.unsubscribe();
   }
 
   onClickDeleteButton(idPost:string){
@@ -76,7 +80,8 @@ openDelete(content: any) {
 
   loadComments(): void {
     try {
-      this.comments = JSON.parse(localStorage.getItem(this.commentsKey()) ?? '[]');
+      const parsed = JSON.parse(localStorage.getItem(this.commentsKey()) ?? '[]');
+      this.comments = Array.isArray(parsed) ? parsed : [];
     } catch {
       this.comments = [];
     }
@@ -86,6 +91,7 @@ openDelete(content: any) {
     const text = this.newCommentText.trim();
     if (!text) { return; }
     const rating = Math.min(5, Math.max(1, Number(this.newCommentRating) || 5));
+    this.loadComments();
     this.comments = [{ id: `${Date.now()}`, author: this.authService.loggedUser?.username ?? 'Anónimo', text, rating, date: new Date().toISOString() }, ...this.comments];
     localStorage.setItem(this.commentsKey(), JSON.stringify(this.comments));
     this.newCommentText = '';
@@ -93,7 +99,9 @@ openDelete(content: any) {
   }
 
   deleteComment(id: string): void {
-    this.comments = this.comments.filter((c) => c.id !== id);
+    this.loadComments();
+    const index = this.comments.findIndex((c) => c.id === id);
+    if (index >= 0) this.comments.splice(index, 1);
     localStorage.setItem(this.commentsKey(), JSON.stringify(this.comments));
   }
 

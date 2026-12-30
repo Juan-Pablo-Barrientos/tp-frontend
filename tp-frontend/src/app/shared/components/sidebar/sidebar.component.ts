@@ -35,7 +35,7 @@ export class SidebarComponent implements OnInit {
       poll_values: new FormControl('')
     })
     this.dataService.todayPoll$.subscribe((response)=>{
-      if(response.data){
+      if(response?.data){
       this.todayPoll=response.data
       if (this.authService.loggedUser && this.pollRadioForm.controls.poll_values.value===''){
         const request:any={
@@ -50,7 +50,7 @@ export class SidebarComponent implements OnInit {
     })
 
     this.dataService.mostClickedPosts$.subscribe((response) => {
-      if (response.data) {
+      if (response?.data) {
         this.mostClickedPosts = response.data.slice(0,5);
       }
     });

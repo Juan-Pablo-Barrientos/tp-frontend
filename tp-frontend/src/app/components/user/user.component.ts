@@ -35,12 +35,19 @@ export class UserComponent implements OnInit {
 
   ngOnInit(): void {
     this.idUser = parseInt(this.route.snapshot.paramMap.get("id") ?? "0");
-    this.dataService.getUserWithPosts(this.idUser).subscribe(
-      (response: RequestResponse<Author>) => {
-        this.user = response.data;
-        this.posts = response.data.Posts
+    this.dataService.getUserWithPosts(this.idUser).subscribe({
+      next: (response: RequestResponse<Author>) => {
+        if (response?.data) {
+          this.user = response.data;
+          this.posts = response.data.Posts ?? []
+        } else {
+          this.toastr.error('Fallo el cargar del usuario', '🥺',{positionClass:'toast-bottom-right'})
+        }
+      },
+      error: () => {
+        this.toastr.error('Fallo el cargar del usuario', '🥺',{positionClass:'toast-bottom-right'})
       }
-    );
+    });
   }
 
   openPasswordChange(content: any) {
@@ -53,10 +60,15 @@ export class UserComponent implements OnInit {
   }
 
   onSubmitPassword(){
+    const userId = this.authService.getUserId();
+    if (userId == null){
+      this.toastr.error('No se pudo cambiar la contraseña', '🥺',{positionClass:'toast-bottom-right'});
+      return;
+    }
     const request = {
       oldPassword : this.passwordChangeForm.controls.oldPasswordControl.value,
       newPassword : this.passwordChangeForm.controls.newPasswordControl.value,
-      userId: this.authService.getDecodedAccessToken(this.authService.getJwtToken()!)?.id_user
+      userId
     }
     this.passwordChangeForm.reset()
     this.dataService.editUserPassword(request).subscribe({
@@ -66,6 +78,8 @@ export class UserComponent implements OnInit {
       error: (error: HttpErrorResponse) => {
         if (error.status==404){
           this.toastr.error('Contraseña erronea', '🥺',{positionClass:'toast-bottom-right'});
+        }else{
+          this.toastr.error('No se pudo cambiar la contraseña', '🥺',{positionClass:'toast-bottom-right'});
         }}
     });
   }

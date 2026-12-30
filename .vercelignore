@@ -1,0 +1,5 @@
+.git
+tp-frontend/node_modules
+tp-frontend/dist
+tp-frontend/.angular
+node_modules
