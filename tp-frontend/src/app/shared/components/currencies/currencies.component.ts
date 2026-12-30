@@ -15,11 +15,16 @@ export class CurrenciesComponent implements OnInit {
   constructor(private dataService: DataService) {}
 
   ngOnInit(): void {
-    this.dataService.getMoneyExchange().subscribe((res: any) => {
-      this.legalDollar = res.oficial;
-      this.illegalDollar = res.blue;
-      this.legalEuro = res.oficial_euro;
-      this.illegalEuro = res.blue_euro;
+    this.dataService.getMoneyExchange().subscribe({
+      next: (res: any) => {
+        this.legalDollar = res.oficial;
+        this.illegalDollar = res.blue;
+        this.legalEuro = res.oficial_euro;
+        this.illegalEuro = res.blue_euro;
+      },
+      error: () => {
+        // ante error se conservan los campos previos (quedan undefined)
+      }
     });
   }
 }
