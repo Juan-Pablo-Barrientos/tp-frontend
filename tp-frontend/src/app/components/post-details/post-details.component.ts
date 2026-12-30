@@ -47,7 +47,7 @@ export class PostDetailsComponent implements OnInit {
           if (response?.data) this.postDetails = response.data;
         },
         error: () => {
-          // ante error se conserva el post previo
+          this.toastr.error('Error al cargar la noticia', '🥺',{positionClass:'toast-bottom-right'});
         }
       });
       this.loadComments();

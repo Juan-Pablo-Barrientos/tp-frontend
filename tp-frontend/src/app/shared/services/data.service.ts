@@ -45,7 +45,7 @@ export class DataService {
             lng = position.coords.longitude;
             this.getCurrentWeather(lat, lng).subscribe({
               next: (response:any)=>{
-                if (response) this.todayWeather$.next(response.data)
+                if (response?.data) this.todayWeather$.next(response.data)
               },
               error: () => {
                 // ante error se conserva el ultimo valor del subject

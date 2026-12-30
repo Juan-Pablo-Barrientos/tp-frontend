@@ -6,6 +6,7 @@ import { Post } from 'src/app/models/post';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbAccordionDirective, NgbAccordionItem, NgbAccordionHeader, NgbAccordionToggle, NgbAccordionButton, NgbAccordionCollapse, NgbAccordionBody } from '@ng-bootstrap/ng-bootstrap/accordion';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap/collapse';
+import { ToastrService } from 'ngx-toastr';
 import { CardComponent } from '../card/card.component';
 
 @Component({
@@ -22,7 +23,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   id_province: any;
   categories: any;
   provinces: any;
-  constructor(public dataService: DataService, private route: ActivatedRoute) { }
+  constructor(public dataService: DataService, private route: ActivatedRoute, private toastr: ToastrService) { }
   titleSearch: any = "";
 
   ngOnInit(): void {
@@ -56,7 +57,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         if (Array.isArray(response?.data)) this.dataService.posts = response.data;
       },
       error: () => {
-        // ante error se conserva la lista previa
+        this.toastr?.error('Error al cargar las noticias', '🥺',{positionClass:'toast-bottom-right'})
       }
     });
   }
