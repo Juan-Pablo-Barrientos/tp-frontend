@@ -40,10 +40,14 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.provinces=response.data;
    })
 
-    this.route.queryParams.subscribe(params => {
+    this.queryParamsSubscription = this.route.queryParams.subscribe(params => {
       this.titleSearch = params["searchbar"] ?? "";
       this.loadPosts(this.titleSearch, null, null);
     })
+  }
+
+  ngOnDestroy(): void {
+    this.queryParamsSubscription?.unsubscribe();
   }
 
   private loadPosts(title: any, categoryId: any, provinceId: any) {
