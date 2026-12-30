@@ -186,9 +186,7 @@ deletePoll(idPoll:number){
        this.modalService.dismissAll();
        this.refreshPollList();
      }else {
-      this.toastr.success('Se ha borrado la encuesta', 'Éxito',{positionClass:'toast-bottom-right'})
-      this.modalService.dismissAll();
-      this.refreshPollList();
+      this.toastr.error('Error al borrar la encuesta', '🥺',{positionClass:'toast-bottom-right'})
      }}
     })
  }
