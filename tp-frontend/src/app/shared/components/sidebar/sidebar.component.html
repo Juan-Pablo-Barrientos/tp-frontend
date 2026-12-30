@@ -62,7 +62,7 @@
                       <div class=" rounded d-flex" >
                         <label class="fs-6 m-1"[for]="poll_value.description">{{poll_value.description}}</label>
                         <div class="ms-auto"style="width:35%">
-                          <div class="bg-success rounded" [ngStyle]="{'width': (poll_value.votesByUsers/todayPoll.totalVotes)*100 + '%'}"><span class="fs-6 m-1">{{((poll_value.votesByUsers/todayPoll.totalVotes)*100)| number:'1.0-0'}}%</span>
+                          <div class="bg-success rounded" [ngStyle]="{'width': (todayPoll.totalVotes ? (poll_value.votesByUsers/todayPoll.totalVotes)*100 : 0) + '%'}"><span class="fs-6 m-1">{{(todayPoll.totalVotes ? (poll_value.votesByUsers/todayPoll.totalVotes)*100 : 0)| number:'1.0-0'}}%</span>
                         </div>
                       </div>
                     </div>

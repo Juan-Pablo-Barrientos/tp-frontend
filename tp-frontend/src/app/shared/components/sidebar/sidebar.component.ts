@@ -57,6 +57,7 @@ export class SidebarComponent implements OnInit {
   }
 
   votePoll(){
+    if (!this.authService.loggedUser) { return; }
     const voteRequest = {
       pollId:this.todayPoll.id,
       pollValueId:this.pollRadioForm.controls.poll_values.value,

@@ -1,7 +1,7 @@
 <div class="card w-100 shadow">
-  <img [src]="post.path_img" [alt]="post.title" class="card-img-top">
+  <img [src]="post.path_img" [alt]="post.title" class="card-img-top" [routerLink]="['/PostAuthor', post.id]" style="cursor: pointer;">
   <div class="card-body px-4">
-    <h4 class="card-title" style="height: 30px; overflow: hidden;">{{post.title}}</h4>
+    <h4 class="card-title" style="height: 30px; overflow: hidden; cursor: pointer;" [routerLink]="['/PostAuthor', post.id]">{{post.title}}</h4>
     <div class="">
     <p class="card-text " style="height: 25px; overflow: hidden;">{{post.body}}</p>
     <p>...</p>

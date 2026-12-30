@@ -15,6 +15,9 @@
                 @if (createPostForm.controls.titleControl.errors.required) {
                   <span>Título requerido.</span>
                 }
+                @if (createPostForm.controls.titleControl.errors.maxlength) {
+                  <span>El título no puede superar los 50 caracteres.</span>
+                }
               </div>
             }
           </div>

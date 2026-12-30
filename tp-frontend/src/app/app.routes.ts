@@ -6,6 +6,7 @@ import { PostDetailsComponent } from './components/post-details/post-details.com
 import { RegisterComponent } from './components/register/register.component';
 import { AuthGuard } from './auth/guards/auth.guard';
 import { AuthorGuard } from './auth/guards/author.guard';
+import { EditUserGuard } from './auth/guards/edit-user.guard';
 import { UserListComponent } from './components/user-list/user-list.component';
 import { ProvinceListComponent } from './components/province-list/province-list.component';
 import { CategoryListComponent } from './components/category-list/category-list.component';
@@ -91,6 +92,7 @@ export const routes: Routes = [
   {
     path: 'editUser/:id',
     component: EditUserComponent,
+    canActivate: [EditUserGuard],
     title: 'Fake News'
   },
   {
