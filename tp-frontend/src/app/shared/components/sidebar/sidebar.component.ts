@@ -45,7 +45,9 @@ export class SidebarComponent implements OnInit {
         this.pollRadioForm.controls.poll_values.setValue('')
         this.dataService.getLoggedUserVote(request).subscribe((response)=>{
           this.pollRadioForm.controls.poll_values.setValue(response.data.pollValueId)
-        })}
+        })}else if (!this.authService.loggedUser){
+        this.pollRadioForm.controls.poll_values.setValue('')
+      }
     }
     })
 

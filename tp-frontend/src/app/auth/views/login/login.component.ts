@@ -21,6 +21,7 @@ export class LoginComponent implements OnInit {
   constructor(private router: Router,private authService: AuthService,private toastr:ToastrService ) { }
 
   ngOnInit(): void {
+    if (this.authService.isLoggedIn()) { this.router.navigate(['/']); }
     this.loginForm = new FormGroup ({
     usernameControl:new FormControl('',[Validators.required]),
     passwordControl:new FormControl('',[Validators.required]),
