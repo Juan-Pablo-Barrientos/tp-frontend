@@ -55,9 +55,14 @@ export class DataService {
   }
 
   reloadtodayPoll() {
-    this.getTodayPoll().subscribe((response: any) => {
-      if (response){
-      this.todayPoll$.next(response);
+    this.getTodayPoll().subscribe({
+      next: (response: any) => {
+        if (response){
+        this.todayPoll$.next(response);
+        }
+      },
+      error: () => {
+        // ante error se conserva el ultimo valor del subject
       }
     });
   }
