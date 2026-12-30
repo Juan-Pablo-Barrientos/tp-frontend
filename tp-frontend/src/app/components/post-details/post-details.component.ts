@@ -42,8 +42,13 @@ export class PostDetailsComponent implements OnInit {
 
     this.routeSubscription = this.route.params.subscribe(() => {
       this.idPost = this.route.snapshot.paramMap.get("id")!;
-      this.dataService.getPostsByIdWithAuthor(parseInt(this.idPost)).subscribe((response: RequestResponse<Post>) => {
-        this.postDetails = response.data;
+      this.dataService.getPostsByIdWithAuthor(parseInt(this.idPost)).subscribe({
+        next: (response: RequestResponse<Post>) => {
+          if (response?.data) this.postDetails = response.data;
+        },
+        error: () => {
+          // ante error se conserva el post previo
+        }
       });
       this.loadComments();
       });
