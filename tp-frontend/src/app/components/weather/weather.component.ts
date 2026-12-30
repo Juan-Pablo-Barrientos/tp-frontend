@@ -30,9 +30,14 @@ export class WeatherComponent implements OnInit {
               "Longitude: " + position.coords.longitude);
             this.lat = position.coords.latitude;
             this.lng = position.coords.longitude;
-            this.dataService.getForecast(this.lat, this.lng).subscribe((response:any)=>{
-              console.log(response.data)
-              this.weatherData=response.data
+            this.dataService.getForecast(this.lat, this.lng).subscribe({
+              next: (response:any)=>{
+                console.log(response.data)
+                this.weatherData=response.data
+              },
+              error: () => {
+                // ante error se conserva el estado previo (weatherData queda undefined)
+              }
             })
           }
         },
