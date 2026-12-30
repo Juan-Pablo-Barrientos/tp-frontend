@@ -25,35 +25,43 @@ export class DataService {
   constructor(private http: HttpClient) { }
 
   reloadMostClickedPosts() {
-    this.getMostClickedPosts().subscribe((response: any) => {
-      this.mostClickedPosts$.next(response);
+    this.getMostClickedPosts().subscribe({
+      next: (response: any) => {
+        this.mostClickedPosts$.next(response);
+      },
+      error: () => {}
     });
   }
 
   reloadTodayWeather() {
-    let lat:any;
-    let lng:any;
+    const loadWeather = (lat: any, lng: any) => {
+      this.getCurrentWeather(lat, lng).subscribe({
+        next: (response: any) => {
+          if (response?.data?.current) this.todayWeather$.next(response.data)
+        },
+        error: () => {}
+      })
+    }
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition((position: any) => {
           if (position) {
-            lat = position.coords.latitude;
-            lng = position.coords.longitude;
-            this.getCurrentWeather(lat, lng).subscribe((response:any)=>{
-              this.todayWeather$.next(response.data)
-            })
+            loadWeather(position.coords.latitude, position.coords.longitude)
           }
         },
-          (error: any) => console.log(error));
+          () => loadWeather(-34.6037, -58.3816));
       } else {
-        alert("Geolocation is not supported by this browser.");
+        loadWeather(-34.6037, -58.3816);
       }
   }
 
   reloadtodayPoll() {
-    this.getTodayPoll().subscribe((response: any) => {
-      if (response){
-      this.todayPoll$.next(response);
-      }
+    this.getTodayPoll().subscribe({
+      next: (response: any) => {
+        if (response){
+        this.todayPoll$.next(response);
+        }
+      },
+      error: () => {}
     });
   }
 
@@ -166,6 +174,10 @@ export class DataService {
 
   getPostsByIdWithAuthor(idPost: number): Observable<RequestResponse<Post>> {
     return this.http.get<RequestResponse<Post>>(this.baseUrl + 'posts/' + idPost + '/autor');
+  }
+
+  registerPostView(postId: any): Observable<RequestResponse<Post>> {
+    return this.http.post<RequestResponse<Post>>(this.baseUrl + 'posts/' + postId + '/view', {});
   }
 
   addPost(request: any): Observable<HttpResponse<ArrayBuffer>> {
