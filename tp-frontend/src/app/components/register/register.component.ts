@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { User } from 'src/app/models/user';
 import { DataService } from 'src/app/shared/services/data.service';
 import { getFormErrors } from 'src/app/shared/form-errors';
+import { AuthService } from 'src/app/auth/service/auth.service';
 
 @Component({
     selector: 'app-register',
@@ -18,20 +19,21 @@ export class RegisterComponent implements OnInit {
   errors: any[]=[];
 
   ngOnInit(): void {
+    if (this.authService?.isLoggedIn()) { this.router.navigate(['/']); }
 
     this.signUpForm = new FormGroup({
-      usernameControl:new FormControl('',{validators: [Validators.required,Validators.maxLength(50)]}),
+      usernameControl:new FormControl('',{validators: [Validators.required,Validators.maxLength(50),Validators.pattern(/^[A-Za-z0-9_.\-]+$/)]}) ,
       nameControl:new FormControl('',[Validators.required,Validators.maxLength(50)]),
       surnameControl:new FormControl('',[Validators.required,Validators.maxLength(50)]),
       passwordControl:new FormControl('',[Validators.required,Validators.maxLength(50)]),
       passwordConfirmControl:new FormControl('',[Validators.maxLength(20),Validators.required]),
       emailControl:new FormControl('',[Validators.required,Validators.maxLength(50),Validators.email]),
-      phoneControl:new FormControl('',[Validators.required,Validators.maxLength(50)]),
+      phoneControl:new FormControl('',[Validators.required,Validators.maxLength(50),Validators.minLength(3)]),
       subscribedControl:new FormControl(false,[]),
     },{validators: [this.checkPasswords]})
   }
 
-  constructor(private dataService : DataService, private toastr:ToastrService, private router:Router) {
+  constructor(private dataService : DataService, private toastr:ToastrService, private router:Router, private authService?:AuthService) {
   }
 
   onSubmit() {

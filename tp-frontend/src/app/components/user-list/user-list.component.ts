@@ -87,7 +87,7 @@ export class UserListComponent implements OnInit {
 
   openEdit(content: any, idUser:number) {
 
-    this.user = this.users.find((user: { id: number; }) =>user.id===idUser)
+    this.user = this.users.find((user: { id: number; }) =>user.id===idUser) ?? new Author()
     this.editUserForm = new FormGroup({
       idControl:new FormControl({value:this.user.id,disabled:true},[Validators.required,Validators.maxLength(50)]),
       usernameControl:new FormControl(this.user.username,{validators: [Validators.required,Validators.maxLength(50)]}),

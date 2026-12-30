@@ -17,8 +17,13 @@ export class AuthInterceptor implements HttpInterceptor {
     }
     const url = request.url.replace(/\/$/, '');
     const baseUrl = environment.apiUrl.replace(/\/$/, '');
-    const esPublico = request.method === 'POST' &&
-      (url === baseUrl + '/users/login' || url === baseUrl + '/users');
+    const path = url.slice(baseUrl.length);
+    const esPublico = (request.method === 'POST' &&
+      (url === baseUrl + '/users/login' || url === baseUrl + '/users')) ||
+      (request.method === 'GET' && /^\/posts\/\d+\/autor$/.test(path)) ||
+      (request.method === 'POST' && /^\/posts\/\d+\/view$/.test(path)) ||
+      (request.method === 'GET' && /^\/users\/\d+(\/posts)?$/.test(path)) ||
+      (request.method === 'GET' && /^\/weather\//.test(path));
     return esPublico ? next.handle(request) : EMPTY;
   }
 }

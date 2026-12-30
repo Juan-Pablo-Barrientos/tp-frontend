@@ -43,12 +43,13 @@ export class EditPostComponent implements OnInit {
     })
 
   this.dataService.getPostsByIdWithAuthor(parseInt(this.route.snapshot.paramMap.get("id")!)).subscribe((response:RequestResponse<Post>)=>{
+      if (!response?.data) { this.router.navigate(['/']); return; }
       this.post=response.data
       this.editPostForm.controls['titleControl'].setValue(this.post.title)
       this.editPostForm.controls['categoryControl'].setValue(this.post.categoryId)
       this.editPostForm.controls['provinceControl'].setValue(this.post.provinceId)
       this.editPostForm.controls['bodyControl'].setValue(this.post.body)
-    }
+    }, () => { this.router.navigate(['/']); }
     )
 
   }

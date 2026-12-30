@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DataService } from 'src/app/shared/services/data.service';
 import { ActivatedRoute } from '@angular/router';
 import { RequestResponse } from 'src/app/models/Responses/requestResponse';
@@ -14,7 +14,8 @@ import { CardComponent } from '../card/card.component';
     styleUrls: ['./home.component.scss'],
     imports: [NgbAccordionDirective, NgbAccordionItem, NgbAccordionHeader, NgbAccordionToggle, NgbAccordionButton, NgbCollapse, NgbAccordionCollapse, NgbAccordionBody, FormsModule, ReactiveFormsModule, CardComponent]
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
+  queryParamsSubscription: any;
   posts: Post[] = [];
   id_category: any;
   filterForm: any;
@@ -39,12 +40,19 @@ export class HomeComponent implements OnInit {
     this.provinces=response.data;
    })
 
-    this.route.queryParams.subscribe(params => {
+    this.queryParamsSubscription = this.route.queryParams.subscribe(params => {
       this.titleSearch = this.route.snapshot?.paramMap?.get("titulo") ?? params["searchbar"] ?? "";
-      this.dataService.getPosts(this.titleSearch, this.filterForm?.controls.category.value, this.filterForm?.controls.province.value).subscribe((response: RequestResponse<Post[]>) => {
-        this.dataService.posts = response.data;
+      this.dataService.getPosts(this.titleSearch, this.filterForm?.controls.category.value, this.filterForm?.controls.province.value).subscribe({
+        next: (response: RequestResponse<Post[]>) => {
+          if (response?.data != null) this.dataService.posts = response.data;
+        },
+        error: () => {}
       });
     })
+  }
+
+  ngOnDestroy(): void {
+    this.queryParamsSubscription?.unsubscribe();
   }
 
   cleanFilter(){
@@ -52,15 +60,21 @@ export class HomeComponent implements OnInit {
     this.id_province=null
     this.filterForm.reset()
     this.filterForm.controls.province.setValue('')
-    this.dataService.getPosts(this.titleSearch ??= "",null,null).subscribe((response: any) => {
-    this.dataService.posts = response.data;
+    this.dataService.getPosts(this.titleSearch ??= "",null,null).subscribe({
+      next: (response: any) => {
+        if (response?.data != null) this.dataService.posts = response.data;
+      },
+      error: () => {}
     });
   }
 
   filter(){
       this.dataService.posts=[]
-      this.dataService.getPosts(this.titleSearch ?? '', this.filterForm.controls.category.value, this.filterForm.controls.province.value ).subscribe((response: any) => {
-      this.dataService.posts = response.data;
-    });}
+      this.dataService.getPosts(this.titleSearch ?? '', this.filterForm.controls.category.value, this.filterForm.controls.province.value ).subscribe({
+        next: (response: any) => {
+          if (response?.data != null) this.dataService.posts = response.data;
+        },
+        error: () => {}
+      });}
 
 }

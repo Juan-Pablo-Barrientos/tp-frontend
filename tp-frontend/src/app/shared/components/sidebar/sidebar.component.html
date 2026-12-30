@@ -28,7 +28,7 @@
         <hr>
         </div>
       }
-      @if ((weatherData?.length!==0)) {
+      @if (weatherData?.current?.condition) {
         <div>
           <h4 class="h5 text-center">El tiempo</h4>
           <hr>
@@ -38,7 +38,7 @@
                 <div class="d-inline text-end h5">{{weatherData?.current.temp_c}} </div> °C
               </div>
               <div class="col">
-                <div class="text-start lead">{{weatherData?.location.name}}, {{weatherData?.location.country}}</div>
+                <div class="text-start lead">{{weatherData?.location?.name}}, {{weatherData?.location?.country}}</div>
                 <a style="color:blue;" class="lead" [routerLink]="'/weatherForecast'">Mas informacion</a>
               </div>
             </div>
