@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
   "installCommand": "cd tp-frontend && npm ci",
   "buildCommand": "cd tp-frontend && npm run build",
   "outputDirectory": "tp-frontend/dist/tp-frontend/browser",
